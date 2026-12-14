@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Kind of Founder Are You? · 5Lights Ventures</title>
+<!-- 5L meta -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#234A65">
+<meta property="og:site_name" content="5Lights Ventures">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What kind of founder are you? · 5Lights weekly founder quiz">
+<meta property="og:description" content="A quick weekly quiz that shows which of the 5 Lights you lead with, and builds your private founder profile over time.">
+<meta property="og:url" content="https://5lightsventures.com/quiz.html">
+<meta property="og:image" content="https://5lightsventures.com/og-quiz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What kind of founder are you? · 5Lights weekly founder quiz">
+<meta name="twitter:description" content="A quick weekly quiz that shows which of the 5 Lights you lead with, and builds your private founder profile over time.">
+<meta name="twitter:image" content="https://5lightsventures.com/og-quiz.png">
+<!-- /5L meta -->
+<meta name="description" content="A new 5-question quiz every week reveals which of the 5 Lights you lead with: Secret, Model, Market, Team or Resources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#234A65;--ink:#1E2D3B;--gold:#E3CF9F;--glow:#F6E3A8;--bronze:#806321;--sand:#FFF8E9;--mist:#DCE8F2;--slate:#3B4C5C;--line:#E6DCC4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',Calibri,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+a{color:var(--bronze)}a:hover{color:var(--navy)}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+header{background:var(--navy);color:#fff}
+nav{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.brand{color:#fff;text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-size:39px;line-height:1.1}
+.brand span{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px;font-weight:600}
+.links a{color:var(--mist);text-decoration:none}
+.links a.cta{background:var(--gold);color:var(--ink);padding:11px 20px;border-radius:8px}
+.links a.box{color:#fff;border:2px solid var(--gold);padding:9px 18px;border-radius:8px}
+main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+.kicker{margin:0 0 8px;color:var(--bronze);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
+.lede{margin:0 0 26px;font-size:19px;color:var(--slate)}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(35,74,101,.08)}
+.art{background:var(--navy);display:block;width:100%;height:auto}
+.body{padding:26px 28px 30px}
+.lamps{display:flex;gap:10px;align-items:center;margin:0 0 18px}
+.lamp{width:18px;height:18px;border-radius:50%;background:#C9D6E1;transition:all .35s}
+.lamp.on{background:var(--glow);box-shadow:0 0 0 4px rgba(246,227,168,.35),0 0 14px rgba(184,148,67,.6)}
+.progress{font-size:14px;font-weight:700;color:var(--bronze);margin-left:auto}
+.q{margin:0 0 18px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#B89443;background:var(--sand)}
+.opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
+.opt.picked{border-color:var(--navy);background:#EAF3FA}
+.opt.picked .let{background:var(--navy);color:#fff}
+.opt[disabled]{cursor:default}
+.opt[disabled]:not(.picked){opacity:.55}
+.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B89443;background:var(--sand);border-radius:0 10px 10px 0}
+.reveal.show{display:block;animation:fade .35s ease}
+.reveal b{color:var(--navy)}
+.next{margin-top:16px;display:none;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:700;padding:13px 26px;border-radius:8px;cursor:pointer}
+.next.show{display:inline-block}
+.btn{display:inline-block;font:inherit;font-weight:700;padding:13px 24px;border-radius:8px;cursor:pointer;text-decoration:none;border:0}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:11px 22px}
+.start{text-align:center}
+.start .btn{font-size:19px;padding:15px 34px}
+.meta{color:var(--slate);font-size:15px;margin:14px 0 0}
+.result h2{margin:4px 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
+.tag{font-size:19px;color:var(--slate);margin:0 0 18px}
+.bars{display:grid;gap:9px;margin:20px 0 22px}
+.bar{display:grid;grid-template-columns:96px 1fr 26px;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.track{height:12px;border-radius:6px;background:#EEF2F6;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:#B9CCDC;transition:width .9s ease}
+.bar.top .fill{background:linear-gradient(90deg,#B89443,var(--glow))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.box2{background:var(--sand);border-radius:10px;padding:14px 16px}
+.box2 h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--bronze)}
+.box2 ul{margin:0;padding-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fine{font-size:14px;color:var(--slate);margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.qlist li{padding:12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.qlist a{font-weight:700;text-decoration:none}.qlist span{color:var(--slate);font-size:14px}
+.save{margin-top:22px;padding:18px 20px;border:2px dashed #B89443;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+footer{background:var(--navy);color:var(--mist);font-size:14px}
+footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.cols{grid-template-columns:1fr}.brand{font-size:30px}.body{padding:22px 18px 24px}.result h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">5Lights <span>Ventures</span></a>
+    <div class="links">
+      <a href="index.html#lights">The 5 Lights</a>
+      <a href="index.html#stories">Stories</a>
+      <a href="articles.html">Articles</a>
+      <a href="quiz.html" aria-current="page" style="color:#fff">Founder quiz</a>
+      <a href="profile.html" id="navprof">My profile</a>
+      <a href="index.html#how">How it works</a>
+      <a class="cta" href="share.html">Share your story</a>
+      <a class="box" href="tools.html">Business assessment and coaching tools</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <p class="kicker">The 5Lights Weekly Founder Quiz</p>
+  <p id="qdate" style="margin:0 0 6px;color:var(--slate);font-size:15px;font-weight:600"></p>
+  <h1 id="qtitle">What kind of founder are you?</h1>
+  <p class="lede" id="qintro"></p>
+  <div id="app" class="card" aria-live="polite"></div>
+  <section id="more" style="margin-top:44px"></section>
+</main>
+
+<footer><div>© 5Lights Ventures · <a href="index.html" style="color:var(--gold)">Home</a> · <a href="share.html" style="color:var(--gold)">Share your story</a> · <a href="privacy.html" style="color:var(--gold)">Privacy and terms</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="lights.js"></script>
+<script type="module" src="account.js"></script>
+<script>
+(function(){
+const {LIGHTS, ORDER} = window.LIGHTS5;
+
+const ART = {
+ sunrise:'<rect width="780" height="300" fill="#234A65"/><circle cx="600" cy="230" r="120" fill="#F6E3A8" opacity=".18"/><circle cx="600" cy="230" r="70" fill="#F6E3A8"/><rect y="220" width="780" height="80" fill="#1B3B52"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E3CF9F"/><rect x="160" y="184" width="10" height="70" fill="#E3CF9F"/><rect x="410" y="184" width="10" height="70" fill="#E3CF9F"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#DCE8F2"/><rect x="300" y="160" width="40" height="10" fill="#DCE8F2"/><path d="M360 150 h40 v20 h-40z" fill="#FFF8E9"/><path d="M400 154 q14 6 0 12" stroke="#FFF8E9" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#DCE8F2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ chess:'<rect width="780" height="300" fill="#234A65"/><g opacity=".25" fill="#DCE8F2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#B9CCDC"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#B9CCDC" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
+ fork:'<rect width="780" height="300" fill="#234A65"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E3CF9F" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#234A65" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#DCE8F2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#DCE8F2"/><text x="610" y="90" font-family="Source Serif 4,Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
+ pitch:'<rect width="780" height="300" fill="#234A65"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#FFF8E9"/><rect x="230" y="190" width="40" height="30" fill="#B9CCDC"/><rect x="290" y="160" width="40" height="60" fill="#B9CCDC"/><rect x="350" y="120" width="40" height="100" fill="#B89443"/><rect x="410" y="80" width="40" height="140" fill="#E3CF9F"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#234A65" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#234A65"/><rect x="380" y="240" width="20" height="40" fill="#DCE8F2"/><circle cx="640" cy="140" r="18" fill="#DCE8F2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#DCE8F2" stroke-width="10" stroke-linecap="round"/>',
+ clock:'<rect width="780" height="300" fill="#234A65"/><circle cx="390" cy="150" r="100" fill="#FFF8E9"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E3CF9F" stroke-width="10"/><g stroke="#234A65" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#234A65" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B89443" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#234A65"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#E3CF9F">FRIDAY</text>',
+ shelf:'<rect width="780" height="300" fill="#234A65"/><rect x="180" y="40" width="420" height="230" rx="6" fill="#1B3B52"/><rect x="180" y="140" width="420" height="10" fill="#E3CF9F"/><rect x="180" y="260" width="420" height="10" fill="#E3CF9F"/><g><rect x="200" y="70" width="26" height="70" fill="#F6E3A8"/><rect x="230" y="60" width="22" height="80" fill="#DCE8F2"/><rect x="256" y="80" width="30" height="60" fill="#B89443"/><rect x="292" y="66" width="20" height="74" fill="#B9CCDC"/><rect x="330" y="96" width="80" height="44" rx="4" fill="#FFF8E9"/><path d="M340 128 l18-14 l16 8 l26-18" stroke="#234A65" stroke-width="4" fill="none"/><rect x="430" y="70" width="60" height="70" rx="4" fill="#DCE8F2"/><circle cx="450" cy="98" r="9" fill="#234A65"/><circle cx="472" cy="98" r="9" fill="#234A65"/><path d="M440 128 q20-16 40 0" stroke="#234A65" stroke-width="6" fill="none"/></g><g><rect x="210" y="196" width="60" height="64" rx="4" fill="#F6E3A8"/><rect x="220" y="206" width="40" height="6" fill="#806321"/><rect x="220" y="218" width="30" height="6" fill="#806321"/><rect x="290" y="180" width="24" height="80" fill="#B9CCDC"/><rect x="318" y="170" width="28" height="90" fill="#E3CF9F"/><path d="M400 250 l30-60 l12 6 l-30 60z" fill="#DCE8F2"/><circle cx="520" cy="230" r="28" fill="#B89443"/><circle cx="520" cy="230" r="10" fill="#1B3B52"/></g>',
+ badge:'<rect width="780" height="300" fill="#234A65"/><path d="M370 20 h40 v60 h-40z" fill="#B9CCDC"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#FFF8E9"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E3CF9F"/><rect x="250" y="110" width="280" height="16" fill="#E3CF9F"/><text x="390" y="106" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1E2D3B">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="40" fill="#234A65">the founder who…</text><path d="M300 225 h180" stroke="#B9CCDC" stroke-width="4" stroke-dasharray="6 8"/>',
+ night:'<rect width="780" height="300" fill="#16303F"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#16303F"/><g fill="#DCE8F2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0F2533"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#234A65"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#DCE8F2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#FFF8E9"/><text x="560" y="210" font-family="Source Serif 4,Georgia,serif" font-size="34" fill="#E3CF9F">z z z ?</text>'
+};
+
+/* ===== WEEKLY QUIZZES =====
+   Add a new quiz to the TOP of this list each week. A quiz can have 1 question or several.
+   topic: the strength area it explores (shown on the quiz and saved to the founder's profile).
+   Every answer is tagged with one of the 5 Lights: secret, model, market, team, resources.
+   art: sunrise, chess, fork, pitch, clock, shelf, badge, night */
+const QUIZZES = [
+ {id:'founder-type', topic:'Founder style', date:'December 14, 2026', title:'What kind of founder are you?',
+  intro:'Every venture needs all 5 Lights, but every founder, leader and creator reaches for one first. Answer 5 quick questions to find yours.',
+  questions:[
+ {art:'sunrise', q:'It’s 6 a.m. and you have one quiet hour before the day starts. You spend it…', a:[
+  ['Sketching an idea no one else sees yet','secret'],
+  ['Reworking the numbers behind your pricing','model'],
+  ['Reading what customers said about you this week','market'],
+  ['Having coffee with someone on your team','team'],
+  ['Lining up the investor, supplier or partner you need next','resources']],
+  note:'Where your free time goes is where your instincts live.'},
+ {art:'chess', q:'A big, well-funded competitor enters your market. Your first move?', a:[
+  ['Double down on the insight they don’t understand','secret'],
+  ['Find where their cost structure can’t follow you','model'],
+  ['Lock in your best customers and channel partners','market'],
+  ['Rally the team around why you will win','team'],
+  ['Secure the runway to outlast them','resources']],
+  note:'Every answer here is a real strategy. The question is which one you trust first.'},
+ {art:'fork', q:'You must make a major decision with only half the facts. You lean on…', a:[
+  ['Your gut and the insight that started it all','secret'],
+  ['A quick model of the best and worst cases','model'],
+  ['What customers are telling you right now','market'],
+  ['The people closest to the work','team'],
+  ['Advisors and experts in your network','resources']],
+  note:'Under pressure, most leaders go back to the source they trust most.'},
+ {art:'clock', q:'Something important breaks at 5 p.m. on a Friday. You…', a:[
+  ['Wonder whether it reveals a bigger opportunity','secret'],
+  ['Fix the process so it never happens again','model'],
+  ['Personally call the customers it affected','market'],
+  ['Trust your team to handle it and back them fully','team'],
+  ['Find whatever people and tools it takes tonight','resources']],
+  note:'How you handle a crisis says a lot about what you build around you.'},
+ {art:'night', q:'What keeps you up at night?', a:[
+  ['Someone else seeing what I see','secret'],
+  ['Whether this can scale and stay profitable','model'],
+  ['Getting the timing wrong, too early or too late','market'],
+  ['Losing a key person','team'],
+  ['Running out of runway','resources']],
+  note:'Last one. Your worries point to what you protect.'}
+ ]},
+ {id:'sample-decisions', topic:'Decision making', date:'December 14, 2026', title:'Quick check: how do you decide?',
+  intro:'A one-question check-in on how you make decisions under pressure.',
+  questions:[
+ {art:'fork', q:'You have 24 hours to make a decision that will shape the next year. What do you do first?', a:[
+  ['Write down what I believe that others don’t','secret'],
+  ['Model the upside, downside and cost of waiting','model'],
+  ['Ask 3 customers what they would want','market'],
+  ['Get the people who will execute it in a room','team'],
+  ['Call the one advisor who has faced this before','resources']],
+  note:'Your first move under pressure shows which light you trust most.'}
+ ]}
+];
+
+const app = document.getElementById('app');
+let N = 5; const LET = 'ABCDEFGH';
+let quiz, i = 0, picks = [], lastResult = null;
+function svg(k,label){return '<svg class="art" viewBox="0 0 780 300" role="img" '+(label?'aria-label="'+label+'"':'aria-hidden="true"')+'>'+(ART[k]||ART.sunrise)+'</svg>';}
+function lamps(n){let h='<div class="lamps" aria-hidden="true">';for(let k=0;k<N;k++)h+='<span class="lamp'+(k<n?' on':'')+'"></span>';return h+'</div>';}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+
+function load(id){
+  quiz = QUIZZES.find(q=>q.id===id) || QUIZZES[0];
+  N = quiz.questions.length;
+  document.getElementById('qtitle').textContent = quiz.title;
+  document.getElementById('qintro').textContent = quiz.intro;
+  document.getElementById('qdate').textContent = (quiz===QUIZZES[0]?'This week’s quiz · ':'Quiz from ')+quiz.date+(quiz.topic?' · Topic: '+quiz.topic:'');
+  document.title = quiz.title+' · 5Lights Ventures';
+  renderMore();
+  start();
+}
+function renderMore(){
+  const others = QUIZZES.filter(q=>q!==quiz);
+  const el = document.getElementById('more');
+  if(!others.length){el.innerHTML='<p class="meta">A new quiz every week. Come back soon.</p>';return;}
+  el.innerHTML = '<h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px;margin:0 0 12px">More quizzes</h2><ul class="qlist">'+
+    others.map(q=>'<li><a href="#'+q.id+'">'+q.title+'</a> <span>'+(q.topic?q.topic+' · ':'')+q.date+'</span></li>').join('')+'</ul>';
+}
+function start(){
+  i=0; picks=[];
+  app.innerHTML = svg(quiz.questions[0].art) +
+   '<div class="body start"><p class="q" style="margin-bottom:8px">'+quiz.title+'</p>'+
+   '<p style="margin:0 0 20px;color:var(--slate)">'+(N===1?'1 question':N+' questions')+' · about '+Math.max(1,Math.round(N*12/60))+' minute'+(N*12>90?'s':'')+' · no right or wrong answers</p>'+
+   '<button class="btn navy" id="go">Start the quiz</button>'+
+   '<p class="meta">For founders, leaders, decision makers and creators.</p></div>';
+  document.getElementById('go').onclick = ask;
+}
+function ask(){
+  const Q = quiz.questions[i], opts = shuffle(Q.a);
+  let h = svg(Q.art) + '<div class="body"><div style="display:flex;align-items:center">'+(N>1&&N<=10?lamps(picks.length):'')+
+   '<span class="progress">'+(N===1?'One question':'Question '+(i+1)+' of '+N)+'</span></div><h2 class="q">'+Q.q+'</h2><div class="opts">';
+  opts.forEach((o,k)=>{h+='<button class="opt" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
+  h += '</div><div class="reveal" id="rev"></div><button class="next" id="nx">'+(i<N-1?'Next question':'See my result')+'</button></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b));
+  window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});
+}
+function choose(b){
+  const l = b.dataset.l; picks.push(l);
+  app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;});
+  b.classList.add('picked');
+  const rv = document.getElementById('rev');
+  rv.innerHTML = '<b>That’s a '+LIGHTS[l].name+' answer.</b> '+(quiz.questions[i].note||'');
+  rv.classList.add('show');
+  app.querySelectorAll('.lamp').forEach((x,k)=>x.classList.toggle('on',k<picks.length));
+  const nx = document.getElementById('nx'); nx.classList.add('show'); nx.focus({preventScroll:true});
+  nx.onclick = ()=>{ i++; if(i<N) ask(); else result(); };
+}
+function result(){
+  const c = {}; ORDER.forEach(k=>c[k]=0); picks.forEach(p=>c[p]++);
+  const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a] || picks.lastIndexOf(b)-picks.lastIndexOf(a));
+  const top = ranked[0], second = ranked[1], L = LIGHTS[top];
+  let h = '<svg class="art" viewBox="0 0 780 220" role="img" aria-label="The 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>' +
+     ORDER.map((k,n)=>{const x=110+n*140, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(on?70:40)+'" fill="#F6E3A8" opacity="'+(on?.22:.08)+'"/><circle cx="'+x+'" cy="100" r="'+(on?26:14)+'" fill="'+(on?'#FFF3CF':'#B9CCDC')+'"/><text x="'+x+'" y="'+(on?172:160)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#DCE8F2')+'">'+LIGHTS[k].name+'</text>';}).join('') + '</svg>';
+  h += '<div class="body result"><p class="kicker" style="margin:0">'+(N===1?'Your answer leans toward '+L.name:'You lead with '+L.name)+(quiz.topic?' · '+quiz.topic:'')+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>';
+  if(N>1) h += '<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===top?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/N*100)+'"></div></div><span>'+c[k]+'</span></div>').join('')+'</div>';
+  if(N>1 && c[second]>0) h += '<p style="margin:0 0 16px">Your second light is <b>'+LIGHTS[second].name+'</b>. Together they are your natural edge.</p>';
+  h += '<div class="cols"><div class="box2"><h3>Your strengths</h3><ul>'+L.strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>'+
+       '<div class="box2"><h3>Watch out for</h3><p style="margin:0">'+L.blind+'</p></div></div>'+
+       '<p style="margin:0"><b>Try this:</b> '+L.tip+'</p>'+
+       '<div id="savebox"></div>'+
+       '<div class="actions"><button class="btn navy" id="sh">Share my result</button><a class="btn gold" href="share.html">Share your founder story</a><button class="btn ghost" id="again">Retake the quiz</button></div>'+
+       '<p class="fine">Every venture needs all 5 Lights. Knowing the one you lead with tells you which partners, hires and advisors will complete the picture. This quiz is for reflection and fun, not a formal assessment.</p></div>';
+  app.innerHTML = h;
+  setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
+  lastResult = {quizId:quiz.id, topic:quiz.topic||'', title:quiz.title, date:quiz.date, picks:picks.slice(), counts:c, top:top};
+  try{localStorage.setItem('5l_pending',JSON.stringify(lastResult));}catch(e){}
+  renderSave();
+  document.getElementById('again').onclick=start;
+  document.getElementById('sh').onclick=()=>share(L);
+  window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});
+}
+
+function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function pending(){try{return JSON.parse(localStorage.getItem('5l_pending')||'null');}catch(e){return null;}}
+async function flushPending(){
+  const F = window.FiveL, p = pending();
+  if(!F||!F.enabled||!F.user||!p) return false;
+  try{ await F.saveResult(p); localStorage.removeItem('5l_pending'); return true; }catch(e){ console.error(e); return false; }
+}
+function renderSave(){
+  const box = document.getElementById('savebox'); if(!box) return;
+  const F = window.FiveL;
+  if(!F || !F.ready){ box.innerHTML=''; return; }
+  if(!F.enabled){ box.innerHTML=''; return; }
+  if(F.user){
+    box.innerHTML='<div class="save"><p class="ok" style="margin:0">Saving to your private 5Lights profile…</p></div>';
+    flushPending().then(ok=>{ box.innerHTML='<div class="save">'+(ok||!pending()?'<p class="ok" style="margin:0 0 6px">✓ Saved to your private 5Lights profile.</p><p style="margin:0">Each weekly quiz adds to your running 5 Lights profile. <a href="profile.html">View my profile</a></p>':'<p style="margin:0">We couldn’t save this just now. Please try again in a moment.</p>')+'</div>'; });
+    return;
+  }
+  box.innerHTML='<div class="save"><h3>Keep a private record of your answers</h3>'+
+   '<p style="margin:0">Sign in to save this result. Each weekly quiz builds your running 5 Lights profile, and only you can see it.</p>'+
+   '<form id="lf"><input type="email" id="em" required placeholder="you@company.com" aria-label="Email address"><button class="btn navy" type="submit">Email me a sign-in link</button></form>'+
+   '<p style="margin:10px 0 0"><button class="btn ghost" id="gg" type="button">Sign in with Google</button></p><p class="fine" id="lmsg" style="margin-top:10px">No password needed.</p><p class="fine" style="margin-top:4px">By signing in you agree to our <a href="privacy.html">privacy policy and terms</a>.</p></div>';
+  document.getElementById('lf').onsubmit=async(ev)=>{ev.preventDefault();const em=document.getElementById('em').value.trim();const m=document.getElementById('lmsg');
+    try{await F.sendLink(em,'profile.html');m.innerHTML='<b>Check your email.</b> We sent a sign-in link to '+esc(em)+'. Open it on this device and your result will be saved to your private profile.';}catch(e){m.textContent='Sorry, we couldn’t send the link. Please check the address and try again.';}};
+  document.getElementById('gg').onclick=async()=>{try{await F.signInGoogle();}catch(e){if(e&&e.code!=='auth/popup-closed-by-user')document.getElementById('lmsg').textContent='Google sign-in didn’t finish. Please try again.';}};
+}
+(function waitAccounts(){
+  if(window.FiveL && window.FiveL.onChange){ window.FiveL.onChange(u=>{
+      const np=document.getElementById('navprof'); if(np) np.style.display=(window.FiveL.enabled?'':'none');
+      if(u && !document.getElementById('savebox')){ const p=pending(); if(p) flushPending(); }
+      renderSave(); }); }
+  else setTimeout(waitAccounts,50);
+})();
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400);}
+function share(L){
+  const url = location.origin+location.pathname+'#'+quiz.id;
+  const text = '“'+quiz.title+'” I lead with '+L.name+': I’m '+L.who+'. Take this week’s 5Lights Founder Quiz.';
+  if(navigator.share){ navigator.share({title:'5Lights Founder Quiz',text,url}).catch(()=>{}); return; }
+  const full = text+' '+url;
+  if(navigator.clipboard){ navigator.clipboard.writeText(full).then(()=>toast('Copied to your clipboard'),()=>toast(full)); } else toast(full);
+}
+window.addEventListener('hashchange',()=>{load(location.hash.slice(1));window.scrollTo({top:0,behavior:'smooth'});});
+load(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

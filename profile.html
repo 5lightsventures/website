@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 5Lights Profile · 5Lights Ventures</title>
+<!-- 5L meta -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#234A65">
+<meta property="og:site_name" content="5Lights Ventures">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My 5Lights profile · 5Lights Ventures">
+<meta property="og:description" content="Your private, running 5 Lights founder profile.">
+<meta property="og:url" content="https://5lightsventures.com/profile.html">
+<meta property="og:image" content="https://5lightsventures.com/og-quiz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My 5Lights profile · 5Lights Ventures">
+<meta name="twitter:description" content="Your private, running 5 Lights founder profile.">
+<meta name="twitter:image" content="https://5lightsventures.com/og-quiz.png">
+<!-- /5L meta -->
+<meta name="robots" content="noindex">
+<meta name="description" content="A new 5-question quiz every week reveals which of the 5 Lights you lead with: Secret, Model, Market, Team or Resources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#234A65;--ink:#1E2D3B;--gold:#E3CF9F;--glow:#F6E3A8;--bronze:#806321;--sand:#FFF8E9;--mist:#DCE8F2;--slate:#3B4C5C;--line:#E6DCC4}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',Calibri,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+a{color:var(--bronze)}a:hover{color:var(--navy)}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+header{background:var(--navy);color:#fff}
+nav{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.brand{color:#fff;text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-size:39px;line-height:1.1}
+.brand span{color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px;font-weight:600}
+.links a{color:var(--mist);text-decoration:none}
+.links a.cta{background:var(--gold);color:var(--ink);padding:11px 20px;border-radius:8px}
+.links a.box{color:#fff;border:2px solid var(--gold);padding:9px 18px;border-radius:8px}
+main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+.kicker{margin:0 0 8px;color:var(--bronze);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
+.lede{margin:0 0 26px;font-size:19px;color:var(--slate)}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(35,74,101,.08)}
+.art{background:var(--navy);display:block;width:100%;height:auto}
+.body{padding:26px 28px 30px}
+.lamps{display:flex;gap:10px;align-items:center;margin:0 0 18px}
+.lamp{width:18px;height:18px;border-radius:50%;background:#C9D6E1;transition:all .35s}
+.lamp.on{background:var(--glow);box-shadow:0 0 0 4px rgba(246,227,168,.35),0 0 14px rgba(184,148,67,.6)}
+.progress{font-size:14px;font-weight:700;color:var(--bronze);margin-left:auto}
+.q{margin:0 0 18px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#B89443;background:var(--sand)}
+.opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
+.opt.picked{border-color:var(--navy);background:#EAF3FA}
+.opt.picked .let{background:var(--navy);color:#fff}
+.opt[disabled]{cursor:default}
+.opt[disabled]:not(.picked){opacity:.55}
+.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B89443;background:var(--sand);border-radius:0 10px 10px 0}
+.reveal.show{display:block;animation:fade .35s ease}
+.reveal b{color:var(--navy)}
+.next{margin-top:16px;display:none;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:700;padding:13px 26px;border-radius:8px;cursor:pointer}
+.next.show{display:inline-block}
+.btn{display:inline-block;font:inherit;font-weight:700;padding:13px 24px;border-radius:8px;cursor:pointer;text-decoration:none;border:0}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:11px 22px}
+.start{text-align:center}
+.start .btn{font-size:19px;padding:15px 34px}
+.meta{color:var(--slate);font-size:15px;margin:14px 0 0}
+.result h2{margin:4px 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
+.tag{font-size:19px;color:var(--slate);margin:0 0 18px}
+.bars{display:grid;gap:9px;margin:20px 0 22px}
+.bar{display:grid;grid-template-columns:96px 1fr 26px;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.track{height:12px;border-radius:6px;background:#EEF2F6;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:#B9CCDC;transition:width .9s ease}
+.bar.top .fill{background:linear-gradient(90deg,#B89443,var(--glow))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.box2{background:var(--sand);border-radius:10px;padding:14px 16px}
+.box2 h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--bronze)}
+.box2 ul{margin:0;padding-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fine{font-size:14px;color:var(--slate);margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.qlist li{padding:12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.qlist a{font-weight:700;text-decoration:none}.qlist span{color:var(--slate);font-size:14px}
+.save{margin-top:22px;padding:18px 20px;border:2px dashed #B89443;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+footer{background:var(--navy);color:var(--mist);font-size:14px}
+footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.cols{grid-template-columns:1fr}.brand{font-size:30px}.body{padding:22px 18px 24px}.result h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">5Lights <span>Ventures</span></a>
+    <div class="links">
+      <a href="index.html#lights">The 5 Lights</a>
+      <a href="index.html#stories">Stories</a>
+      <a href="articles.html">Articles</a>
+      <a href="quiz.html">Founder quiz</a>
+      <a href="profile.html" id="navprof" aria-current="page" style="color:#fff">My profile</a>
+      <a href="index.html#how">How it works</a>
+      <a class="cta" href="share.html">Share your story</a>
+      <a class="box" href="tools.html">Business assessment and coaching tools</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <p class="kicker">Private to you</p>
+  <h1>My 5Lights profile</h1>
+  <p class="lede">Every weekly quiz adds to your running profile, showing which of the 5 Lights you lead with over time.</p>
+  <div id="pf" class="card" aria-live="polite"><div class="body"><p style="margin:0">Loading…</p></div></div>
+</main>
+<footer><div>© 5Lights Ventures · <a href="index.html" style="color:var(--gold)">Home</a> · <a href="share.html" style="color:var(--gold)">Share your story</a> · <a href="privacy.html" style="color:var(--gold)">Privacy and terms</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="lights.js"></script>
+<script type="module" src="account.js"></script>
+<script>
+(function(){
+const {LIGHTS, ORDER} = window.LIGHTS5;
+const el = document.getElementById('pf');
+function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600);}
+function signin(F){
+  el.innerHTML='<div class="body"><h2 class="q">Sign in to see your profile</h2><p style="margin:0">Use the email address you want your profile tied to. No password needed.</p>'+
+  '<form id="lf" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><input type="email" id="em" required placeholder="you@company.com" aria-label="Email address" style="flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px"><button class="btn navy" type="submit">Email me a sign-in link</button></form>'+
+  '<p style="margin:12px 0 0"><button class="btn ghost" id="gg" type="button">Sign in with Google</button></p><p class="fine" id="lmsg"></p><p class="fine" style="margin-top:4px">By signing in you agree to our <a href="privacy.html">privacy policy and terms</a>.</p>'+
+  '<p style="margin:18px 0 0">New here? <a href="quiz.html">Take this week’s quiz</a> first, then sign in to save it.</p></div>';
+  document.getElementById('lf').onsubmit=async(ev)=>{ev.preventDefault();const em=document.getElementById('em').value.trim();const m=document.getElementById('lmsg');
+    try{await F.sendLink(em,'profile.html');m.innerHTML='<b>Check your email.</b> We sent a sign-in link to '+esc(em)+'. Open it on this device.';}catch(e){m.textContent='Sorry, we couldn’t send the link. Please check the address and try again.';}};
+  document.getElementById('gg').onclick=async()=>{try{await F.signInGoogle();}catch(e){}};
+}
+async function show(F){
+  el.innerHTML='<div class="body"><p style="margin:0">Loading your profile…</p></div>';
+  let rs=[]; try{ rs = await F.loadResults(); }catch(e){ el.innerHTML='<div class="body"><p>We couldn’t load your profile just now. Please refresh to try again.</p></div>'; return; }
+  const who = esc(F.user.email || F.user.displayName || 'your account');
+  const bar = '<p class="fine" style="margin:0 0 4px">Signed in as '+who+'</p>';
+  if(F.justSaved){ toast('Your quiz result was saved'); F.justSaved=null; }
+  if(!rs.length){
+    el.innerHTML='<div class="body">'+bar+'<h2 class="q">Your profile starts with your first quiz</h2><p>Take this week’s quiz and your result will be saved here automatically.</p><a class="btn navy" href="quiz.html">Take the quiz</a>'+tools()+'</div>';
+    wire(F); return;
+  }
+  const c={}; ORDER.forEach(k=>c[k]=0); let total=0;
+  rs.forEach(r=>ORDER.forEach(k=>{const v=Number((r.counts||{})[k]||0); c[k]+=v; total+=v;}));
+  const latest = rs.slice().sort((a,b)=>((b.savedAt&&b.savedAt.seconds)||0)-((a.savedAt&&a.savedAt.seconds)||0));
+  const order = latest.flatMap(r=>(r.picks||[]).slice().reverse());
+  const ranked = ORDER.slice().sort((a,b)=>c[b]-c[a] || order.indexOf(a)-order.indexOf(b));
+  const top=ranked[0], second=ranked[1], L=LIGHTS[top], max=Math.max(...ORDER.map(k=>c[k]),1);
+  const low=ranked[ranked.length-1], G=LIGHTS[low];
+  const topics=[...new Set(rs.map(r=>r.topic||r.title).filter(Boolean))];
+  let h='<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>'+
+    ORDER.map((k,n)=>{const x=110+n*140, s=c[k]/max, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(36+40*s)+'" fill="#F6E3A8" opacity="'+(0.06+0.18*s).toFixed(2)+'"/><circle cx="'+x+'" cy="100" r="'+(12+14*s)+'" fill="'+(on?'#FFF3CF':(s>0?'#F6E3A8':'#B9CCDC'))+'"/><text x="'+x+'" y="'+(on?178:168)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#DCE8F2')+'">'+LIGHTS[k].name+'</text>';}).join('')+'</svg>';
+  h+='<div class="body result">'+bar+'<p class="kicker" style="margin:10px 0 0">Across '+rs.length+' quiz'+(rs.length>1?'zes':'')+', you lead with '+L.name+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>'+
+    '<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===top?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(total?c[k]/total*100:0).toFixed(1)+'"></div></div><span>'+(total?Math.round(c[k]/total*100):0)+'%</span></div>').join('')+'</div>'+
+    (c[second]>0?'<p style="margin:0 0 16px">Your second light is <b>'+LIGHTS[second].name+'</b>. Together they are your natural edge.</p>':'')+
+    '<div class="cols"><div class="box2"><h3>Your strongest light: '+L.name+'</h3><ul>'+L.strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>'+
+    '<div class="box2"><h3>Your growth area: '+G.name+'</h3><p style="margin:0">'+G.grow+'</p></div></div>'+
+    '<p style="margin:0 0 6px"><b>Watch out for:</b> '+L.blind+'</p>'+
+    '<p style="margin:0"><b>Try this:</b> '+L.tip+'</p>'+
+    '<div class="save" style="margin-top:18px"><h3>Tools to build your '+G.name+' light</h3><p style="margin:0">Assess your next idea against all 5 Lights with <a href="tools.html">VentureScan, our business assessment tool</a>. More coaching tools for each light are coming soon.</p></div>'+
+    (topics.length?'<p style="margin:18px 0 6px"><b>Topics you’ve explored</b></p><p style="margin:0;display:flex;flex-wrap:wrap;gap:8px">'+topics.map(t=>'<span style="background:var(--mist);color:var(--navy);font-weight:600;font-size:15px;padding:5px 12px;border-radius:999px">'+esc(t)+'</span>').join('')+'</p>':'')+
+    '<div class="actions"><a class="btn navy" href="quiz.html">Take this week’s quiz</a><a class="btn gold" href="share.html">Share your founder story</a></div>'+
+    '<p class="fine">Your profile updates each time you take a quiz. Retaking a quiz replaces your earlier answers for that quiz.</p>'+tools()+'</div>';
+  el.innerHTML=h;
+  setTimeout(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
+  wire(F);
+}
+function tools(){return '<p class="fine" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px"><button class="btn ghost" id="so" type="button" style="padding:8px 14px;font-size:15px">Sign out</button> <button class="btn ghost" id="del" type="button" style="padding:8px 14px;font-size:15px">Delete my saved answers</button></p>';}
+function wire(F){
+  document.getElementById('so').onclick=()=>F.signOut();
+  document.getElementById('del').onclick=async()=>{ if(!confirm('Delete all of your saved quiz answers? This cannot be undone.')) return; await F.deleteAll(); toast('Your saved answers were deleted'); show(F); };
+}
+(function wait(){
+  const F=window.FiveL;
+  if(!F||!F.onChange) return setTimeout(wait,50);
+  F.onChange(u=>{
+    if(!F.enabled){ el.innerHTML='<div class="body"><h2 class="q">Founder profiles are coming soon</h2><p style="margin:0">In the meantime, <a href="quiz.html">take this week’s quiz</a>.</p></div>'; return; }
+    if(u) show(F); else signin(F);
+  });
+})();
+})();
+</script>
+</body>
+</html>
