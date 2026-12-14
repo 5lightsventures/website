@@ -75,6 +75,12 @@ if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith('PASTE')) {
         if (p && p.quizId) {
           try { await api.saveResult(p); localStorage.removeItem('5l_pending'); api.justSaved = p; } catch (e) { console.error(e); }
         }
+        // Results finished before signing in (one or more quizzes or Founder Profile sets).
+        let q = [];
+        try { q = JSON.parse(localStorage.getItem('5l_queue') || '[]'); } catch (e) {}
+        if (q.length) {
+          try { for (const r of q) await api.saveResult(r); localStorage.removeItem('5l_queue'); api.justSaved = q[q.length - 1]; } catch (e) { console.error(e); }
+        }
       }
       emit();
     });

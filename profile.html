@@ -94,6 +94,7 @@ footer{background:var(--navy);color:var(--mist);font-size:14px}
 footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.cols{grid-template-columns:1fr}.brand{font-size:30px}.body{padding:22px 18px 24px}.result h2{font-size:34px}}
+.fps{margin:6px 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--sand)}.fps h3.t{margin:0 0 4px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:28px;color:var(--navy)}.fps h4{margin:20px 0 4px;font-size:17px;color:var(--navy)}.fps .meter{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:10px 0 4px}.fps .meter i{display:block;height:100%;background:#B89443}.fps .ans{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}.fps .ans li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.fps .ans b{display:block;font-size:14px;color:var(--bronze)}
 </style>
 </head>
 <body>
@@ -122,13 +123,14 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 <main>
   <p class="kicker">Private to you</p>
   <h1>My 5Lights profile</h1>
-  <p class="lede">Every weekly quiz adds to your running profile, showing which of the 5 Lights you lead with over time.</p>
+  <p class="lede">Your Founder Profile and every quiz you take are saved here, showing which of the 5 Lights you lead with and where you want to grow.</p>
   <div id="pf" class="card" aria-live="polite"><div class="body"><p style="margin:0">Loading…</p></div></div>
 </main>
 <footer><div>© 5Lights Ventures · <a href="index.html" style="color:var(--gold)">Home</a> · <a href="share.html" style="color:var(--gold)">Share your story</a> · <a href="privacy.html" style="color:var(--gold)">Privacy and terms</a></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="lights.js"></script>
+<script src="founder-profile.js"></script>
 <script type="module" src="account.js"></script>
 <script>
 (function(){
@@ -145,12 +147,39 @@ function signin(F){
     try{await F.sendLink(em,'profile.html');m.innerHTML='<b>Check your email.</b> We sent a sign-in link to '+esc(em)+'. Open it on this device.';}catch(e){m.textContent='Sorry, we couldn’t send the link. Please check the address and try again.';}};
   document.getElementById('gg').onclick=async()=>{try{await F.signInGoogle();}catch(e){}};
 }
+const FP = window.FP || null;
+function fpSection(fpRs){
+  if(!FP) return '';
+  const ans = FP.answers(fpRs), nAns = Object.keys(ans).length;
+  if(!nAns) return '';
+  const chart = (from,to,label,note) => {
+    const c={}; ORDER.forEach(k=>c[k]=0); let a=0, tot=to-from+1;
+    for(let n=from;n<=to;n++){ const p=ans[n]; if(p&&c[p]!==undefined){c[p]++;a++;} }
+    if(!a) return '<h4>'+label+'</h4><p class="fine" style="margin:0">Not started yet.</p>';
+    const max=Math.max(...ORDER.map(k=>c[k])), tops=ORDER.filter(k=>c[k]===max);
+    return '<h4>'+label+': '+tops.map(k=>LIGHTS[k].name).join(' and ')+(tops.length>1?' (tied)':'')+'</h4><p class="fine" style="margin:0 0 6px">Based on '+a+' of '+tot+' questions'+(note?'. '+note:'')+'</p>'+
+      '<div class="bars">'+ORDER.map(k=>'<div class="bar'+(tops.includes(k)?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/a*100).toFixed(1)+'"></div></div><span>'+c[k]+'</span></div>').join('')+'</div>';
+  };
+  const growth = [26,27,28,29,30].filter(n=>ans[n]&&ans[n]!=='skip').map(n=>{ const q=FP.QUESTIONS[n-1], a=q.a.find(x=>x[1]===ans[n]); return '<li><b>'+FP.GROWTH_LABELS[n]+'</b>'+esc(a?a[0]:'')+' <a href="tools.html" style="white-space:nowrap">Tools and coaching</a></li>'; });
+  return '<div class="fps"><h3 class="t">Your Founder Profile</h3><p style="margin:0;color:var(--slate)">'+nAns+' of 30 questions completed</p><div class="meter" aria-hidden="true"><i style="width:'+(nAns/30*100).toFixed(1)+'%"></i></div>'+
+    (nAns<30?'<p style="margin:6px 0 0"><a href="quiz.html">Continue the Founder Profile</a></p>':'')+
+    chart(1,10,'Natural approach','')+
+    chart(11,25,'Strongest experience','A low count can mean fewer opportunities so far, or stronger experience elsewhere')+
+    (growth.length?'<h4>Your next stage of growth</h4><ul class="ans">'+growth.join('')+'</ul>':'')+
+    '<p class="fine">This first version is a self-reported profile. It describes the choices you made, not your aptitude, and doesn’t predict success.</p></div>';
+}
 async function show(F){
   el.innerHTML='<div class="body"><p style="margin:0">Loading your profile…</p></div>';
   let rs=[]; try{ rs = await F.loadResults(); }catch(e){ el.innerHTML='<div class="body"><p>We couldn’t load your profile just now. Please refresh to try again.</p></div>'; return; }
   const who = esc(F.user.email || F.user.displayName || 'your account');
   const bar = '<p class="fine" style="margin:0 0 4px">Signed in as '+who+'</p>';
   if(F.justSaved){ toast('Your quiz result was saved'); F.justSaved=null; }
+  const fpRs = FP ? rs.filter(r=>FP.isFP(r.quizId)) : []; rs = FP ? rs.filter(r=>!FP.isFP(r.quizId)) : rs;
+  const fpHtml = fpSection(fpRs);
+  if(!rs.length && fpHtml){
+    el.innerHTML='<div class="body result">'+bar+fpHtml+'<div class="actions"><a class="btn navy" href="quiz.html">Go to the quizzes</a><a class="btn gold" href="share.html">Share your founder story</a></div>'+tools()+'</div>';
+    setTimeout(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80); wire(F); return;
+  }
   if(!rs.length){
     el.innerHTML='<div class="body">'+bar+'<h2 class="q">Your profile starts with your first quiz</h2><p>Take this week’s quiz and your result will be saved here automatically.</p><a class="btn navy" href="quiz.html">Take the quiz</a>'+tools()+'</div>';
     wire(F); return;
@@ -163,9 +192,9 @@ async function show(F){
   const top=ranked[0], second=ranked[1], L=LIGHTS[top], max=Math.max(...ORDER.map(k=>c[k]),1);
   const low=ranked[ranked.length-1], G=LIGHTS[low];
   const topics=[...new Set(rs.map(r=>r.topic||r.title).filter(Boolean))];
-  let h='<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>'+
+  let h=fpHtml?'':'<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>'+
     ORDER.map((k,n)=>{const x=110+n*140, s=c[k]/max, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(36+40*s)+'" fill="#F6E3A8" opacity="'+(0.06+0.18*s).toFixed(2)+'"/><circle cx="'+x+'" cy="100" r="'+(12+14*s)+'" fill="'+(on?'#FFF3CF':(s>0?'#F6E3A8':'#B9CCDC'))+'"/><text x="'+x+'" y="'+(on?178:168)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#DCE8F2')+'">'+LIGHTS[k].name+'</text>';}).join('')+'</svg>';
-  h+='<div class="body result">'+bar+'<p class="kicker" style="margin:10px 0 0">Across '+rs.length+' quiz'+(rs.length>1?'zes':'')+', you lead with '+L.name+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>'+
+  h+='<div class="body result">'+bar+fpHtml+(fpHtml?'<h3 style="margin:8px 0 0;font-family:\'Source Serif 4\',Georgia,serif;font-weight:400;font-size:28px;color:var(--navy)">Weekly quizzes</h3>':'')+'<p class="kicker" style="margin:10px 0 0">Across '+rs.length+' quiz'+(rs.length>1?'zes':'')+', you lead with '+L.name+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>'+
     '<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===top?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(total?c[k]/total*100:0).toFixed(1)+'"></div></div><span>'+(total?Math.round(c[k]/total*100):0)+'%</span></div>').join('')+'</div>'+
     (c[second]>0?'<p style="margin:0 0 16px">Your second light is <b>'+LIGHTS[second].name+'</b>. Together they are your natural edge.</p>':'')+
     '<div class="cols"><div class="box2"><h3>Your strongest light: '+L.name+'</h3><ul>'+L.strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>'+

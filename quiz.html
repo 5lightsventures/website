@@ -88,6 +88,11 @@ h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;fo
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.qlist li{padding:12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.qlist a{font-weight:700;text-decoration:none}.qlist span{color:var(--slate);font-size:14px}
+.part{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--bronze);letter-spacing:.02em}
+.skip{margin-top:12px;background:none;border:0;font:inherit;font-size:15px;color:var(--slate);text-decoration:underline;cursor:pointer;padding:6px 0}
+.fpanel{margin:0 0 34px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--sand)}.fpanel h2{margin:0 0 4px}.fpanel .meter{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:10px 0 14px}.fpanel .meter i{display:block;height:100%;background:#B89443}
+.st{font-size:14px;font-weight:700;color:var(--slate)}.st.done{color:#2E6B3A}.st.open{color:var(--bronze)}
+.ans{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}.ans li{padding:12px 14px;border:1px solid var(--line);border-radius:10px}.ans b{display:block;font-size:14px;color:var(--bronze)}
 .save{margin-top:22px;padding:18px 20px;border:2px dashed #B89443;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
 footer{background:var(--navy);color:var(--mist);font-size:14px}
 footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
@@ -119,7 +124,7 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 </header>
 
 <main>
-  <p class="kicker">The 5Lights Weekly Founder Quiz</p>
+  <p class="kicker" id="qkick">The 5Lights Weekly Founder Quiz</p>
   <p id="qdate" style="margin:0 0 6px;color:var(--slate);font-size:15px;font-weight:600"></p>
   <h1 id="qtitle">What kind of founder are you?</h1>
   <p class="lede" id="qintro"></p>
@@ -131,6 +136,7 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="lights.js"></script>
+<script src="founder-profile.js"></script>
 <script type="module" src="account.js"></script>
 <script>
 (function(){
@@ -205,6 +211,22 @@ const QUIZZES = [
  ]}
 ];
 
+/* ===== FOUNDER PROFILE =====
+   Questions and release schedule live in founder-profile.js. */
+const FP = window.FP || null;
+const FPS = FP ? FP.sets() : [];
+const FPINTRO = 'The 5Lights Founder Profile is 30 short questions in 3 parts: your natural approach, your experience, and where you want to grow next. Choose the answer closest to you, even when several fit. For questions about experience, count work, community projects and personal initiatives as well as businesses.';
+const FPNOTE = {approach:'This adds to your natural-approach profile.', experience:'This adds to your experience profile.', growth:'This shapes the support and tools we suggest for you.'};
+const FPPILOT = 'This is the first version of a self-reported founder profile. Your results describe the choices you made here; they don’t measure aptitude or predict success. Feedback from founders will help us refine it.';
+const FPQ = FPS.filter(s=>s.released).map(s=>({id:s.id, fp:s, topic:s.topic, title:s.title, date:FP.pretty(s.open), intro:FPINTRO,
+  questions:s.questions.map(q=>({art:q.art, q:q.q, a:q.a, part:q.part, n:q.n, note:FPNOTE[q.part]}))}));
+const ALL = FPQ.concat(QUIZZES);
+function fpDone(){ try{ return JSON.parse(localStorage.getItem('5l_fp_done')||'{}'); }catch(e){ return {}; } }
+function markDone(id){ try{ const d=fpDone(); d[id]=true; localStorage.setItem('5l_fp_done',JSON.stringify(d)); }catch(e){} }
+let savedIds = {};
+function isDone(id){ return !!(fpDone()[id] || savedIds[id]); }
+function defaultQuiz(){ return FPQ.find(q=>!isDone(q.id)) || FPQ[FPQ.length-1] || QUIZZES[0]; }
+
 const app = document.getElementById('app');
 let N = 5; const LET = 'ABCDEFGH';
 let quiz, i = 0, picks = [], lastResult = null;
@@ -213,24 +235,45 @@ function lamps(n){let h='<div class="lamps" aria-hidden="true">';for(let k=0;k<N
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 
 function load(id){
-  quiz = QUIZZES.find(q=>q.id===id) || QUIZZES[0];
+  quiz = ALL.find(q=>q.id===id) || defaultQuiz();
   N = quiz.questions.length;
   document.getElementById('qtitle').textContent = quiz.title;
   document.getElementById('qintro').textContent = quiz.intro;
-  document.getElementById('qdate').textContent = (quiz===QUIZZES[0]?'This week’s quiz · ':'Quiz from ')+quiz.date+(quiz.topic?' · Topic: '+quiz.topic:'');
+  document.getElementById('qkick').textContent = quiz.fp ? 'The 5Lights Founder Profile' : 'The 5Lights Weekly Founder Quiz';
+  document.getElementById('qdate').textContent = quiz.fp ? 'Set '+(quiz.fp.index+1)+' of '+FPS.length+' · '+quiz.topic.replace('Founder Profile · ','') : (quiz===QUIZZES[0]?'This week’s quiz · ':'Quiz from ')+quiz.date+(quiz.topic?' · Topic: '+quiz.topic:'');
   document.title = quiz.title+' · 5Lights Ventures';
   renderMore();
   start();
 }
+function fpPanel(){
+  if(!FPQ.length) return '';
+  const done = FPS.filter(x=>isDone(x.id)), qdone = done.reduce((t,x)=>t+x.questions.length,0);
+  return '<div class="fpanel"><h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px">Your Founder Profile</h2>'+
+   '<p style="margin:0;color:var(--slate)">30 questions in '+FPS.length+' sets. '+qdone+' of 30 completed.</p>'+
+   '<div class="meter" aria-hidden="true"><i style="width:'+(qdone/30*100).toFixed(1)+'%"></i></div><ul class="qlist">'+
+   FPS.map(x=>{ const d=isDone(x.id), here=quiz&&quiz.id===x.id;
+     const st = d ? '<span class="st done">✓ Done</span>' : x.released ? '<span class="st open">'+(here?'You’re here':'Open now')+'</span>' : '<span class="st">'+(x.open?'Opens '+FP.pretty(x.open):'Coming soon')+'</span>';
+     const name = (x.first===x.last?'Question '+x.first:'Questions '+x.first+'–'+x.last)+' · '+x.topic.replace('Founder Profile · ','');
+     return '<li>'+(x.released?'<a href="#'+x.id+'">'+name+'</a>':'<span style="font-weight:700;color:var(--slate)">'+name+'</span>')+' '+st+'</li>'; }).join('')+
+   '</ul></div>';
+}
 function renderMore(){
   const others = QUIZZES.filter(q=>q!==quiz);
   const el = document.getElementById('more');
-  if(!others.length){el.innerHTML='<p class="meta">A new quiz every week. Come back soon.</p>';return;}
-  el.innerHTML = '<h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px;margin:0 0 12px">More quizzes</h2><ul class="qlist">'+
-    others.map(q=>'<li><a href="#'+q.id+'">'+q.title+'</a> <span>'+(q.topic?q.topic+' · ':'')+q.date+'</span></li>').join('')+'</ul>';
+  el.innerHTML = fpPanel() + (others.length ? '<h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px;margin:0 0 12px">'+(FPQ.length?'Weekly quizzes':'More quizzes')+'</h2><ul class="qlist">'+
+    others.map(q=>'<li><a href="#'+q.id+'">'+q.title+'</a> <span>'+(q.topic?q.topic+' · ':'')+q.date+'</span></li>').join('')+'</ul>' : (FPQ.length?'':'<p class="meta">A new quiz every week. Come back soon.</p>'));
 }
 function start(){
   i=0; picks=[];
+  if(quiz.fp){
+    const parts=[...new Set(quiz.questions.map(q=>q.part))];
+    app.innerHTML = svg(quiz.questions[0].art) +
+     '<div class="body start"><p class="part">'+parts.map(p=>FP.PARTS[p].name).join(' · ')+'</p><p class="q" style="margin-bottom:8px">'+(N===1?'1 question':N+' questions')+' · about '+Math.max(1,Math.round(N*20/60))+' minute'+(N*20>90?'s':'')+'</p>'+
+     '<p style="margin:0 0 20px;color:var(--slate)">'+parts.map(p=>FP.PARTS[p].help).join(' ')+'</p>'+
+     '<button class="btn navy" id="go">'+(isDone(quiz.id)?'Retake this set':'Start')+'</button>'+
+     '<p class="fine">'+FPPILOT+'</p></div>';
+    document.getElementById('go').onclick = ask; return;
+  }
   app.innerHTML = svg(quiz.questions[0].art) +
    '<div class="body start"><p class="q" style="margin-bottom:8px">'+quiz.title+'</p>'+
    '<p style="margin:0 0 20px;color:var(--slate)">'+(N===1?'1 question':N+' questions')+' · about '+Math.max(1,Math.round(N*12/60))+' minute'+(N*12>90?'s':'')+' · no right or wrong answers</p>'+
@@ -241,17 +284,18 @@ function start(){
 function ask(){
   const Q = quiz.questions[i], opts = shuffle(Q.a);
   let h = svg(Q.art) + '<div class="body"><div style="display:flex;align-items:center">'+(N>1&&N<=10?lamps(picks.length):'')+
-   '<span class="progress">'+(N===1?'One question':'Question '+(i+1)+' of '+N)+'</span></div><h2 class="q">'+Q.q+'</h2><div class="opts">';
+   '<span class="progress">'+(Q.n?'Question '+Q.n+' of 30':(N===1?'One question':'Question '+(i+1)+' of '+N))+'</span></div>'+(Q.part?'<p class="part" style="margin-top:12px">'+FP.PARTS[Q.part].name+'</p>':'')+'<h2 class="q">'+Q.q+'</h2><div class="opts">';
   opts.forEach((o,k)=>{h+='<button class="opt" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
-  h += '</div><div class="reveal" id="rev"></div><button class="next" id="nx">'+(i<N-1?'Next question':'See my result')+'</button></div>';
+  h += '</div>'+(Q.part==='experience'?'<button class="skip" id="sk" type="button">Skip: I don’t have relevant experience</button>':'')+'<div class="reveal" id="rev"></div><button class="next" id="nx">'+(i<N-1?'Next question':(quiz.fp?'Finish this set':'See my result'))+'</button></div>';
   app.innerHTML = h;
+  const sk=document.getElementById('sk'); if(sk) sk.onclick=()=>{ picks.push('skip'); i++; if(i<N) ask(); else result(); };
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b));
   window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});
 }
 function choose(b){
   const l = b.dataset.l; picks.push(l);
   app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;});
-  b.classList.add('picked');
+  b.classList.add('picked'); const sk=document.getElementById('sk'); if(sk) sk.remove();
   const rv = document.getElementById('rev');
   rv.innerHTML = '<b>That’s a '+LIGHTS[l].name+' answer.</b> '+(quiz.questions[i].note||'');
   rv.classList.add('show');
@@ -260,6 +304,7 @@ function choose(b){
   nx.onclick = ()=>{ i++; if(i<N) ask(); else result(); };
 }
 function result(){
+  if(quiz.fp) return fpResult();
   const c = {}; ORDER.forEach(k=>c[k]=0); picks.forEach(p=>c[p]++);
   const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a] || picks.lastIndexOf(b)-picks.lastIndexOf(a));
   const top = ranked[0], second = ranked[1], L = LIGHTS[top];
@@ -277,19 +322,56 @@ function result(){
   app.innerHTML = h;
   setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
   lastResult = {quizId:quiz.id, topic:quiz.topic||'', title:quiz.title, date:quiz.date, picks:picks.slice(), counts:c, top:top};
-  try{localStorage.setItem('5l_pending',JSON.stringify(lastResult));}catch(e){}
+  queue(lastResult);
   renderSave();
   document.getElementById('again').onclick=start;
   document.getElementById('sh').onclick=()=>share(L);
   window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});
 }
 
+function fpResult(){
+  const c = {}; ORDER.forEach(k=>c[k]=0); picks.forEach(p=>{ if(c[p]!==undefined) c[p]++; });
+  const answered = picks.filter(p=>p!=='skip').length;
+  const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a]); const top = answered ? ranked[0] : '';
+  markDone(quiz.id);
+  const idx = FPS.findIndex(x=>x.id===quiz.id), nxt = FPS[idx+1];
+  const todo = FPS.slice(idx+1).concat(FPS.slice(0,idx)).find(x=>x.released&&!isDone(x.id));
+  const qdone = FPS.filter(x=>isDone(x.id)).reduce((t,x)=>t+x.questions.length,0);
+  const scored = quiz.questions.map((q,k)=>({q, p:picks[k]})).filter(o=>o.q.part!=='growth');
+  const growth = quiz.questions.map((q,k)=>({q, p:picks[k]})).filter(o=>o.q.part==='growth');
+  let h = '<svg class="art" viewBox="0 0 780 160" role="img" aria-label="Founder Profile progress: '+qdone+' of 30 questions"><rect width="780" height="160" fill="#234A65"/>'+
+    Array.from({length:30},(_,k)=>{const x=60+k*22.8, on=k<qdone; return '<circle cx="'+x.toFixed(1)+'" cy="80" r="'+(on?8:5)+'" fill="'+(on?'#F6E3A8':'#4A6A82')+'"/>';}).join('')+
+    '<text x="390" y="130" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="18" fill="#E3CF9F">'+qdone+' of 30 questions completed</text></svg>';
+  h += '<div class="body result"><p class="kicker" style="margin:0">Set '+(idx+1)+' of '+FPS.length+' complete</p><h2>'+(qdone>=30?'You’ve finished the Founder Profile.':'Nice work.')+'</h2>';
+  if(scored.length){
+    h += '<p style="margin:0 0 8px">In this set you chose'+(answered<scored.length?' (based on '+scored.filter(o=>o.p!=='skip').length+' of '+scored.length+' answered)':'')+':</p><div class="bars">'+
+      ORDER.map(k=>{const n=scored.filter(o=>o.p===k).length; return '<div class="bar'+(k===top&&n?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(scored.length?n/scored.length*100:0)+'"></div></div><span>'+n+'</span></div>';}).join('')+'</div>';
+  }
+  if(growth.length){
+    h += '<p style="margin:0 0 8px"><b>Your next stage of growth</b></p><ul class="ans">'+growth.map(o=>{const a=o.q.a.find(x=>x[1]===o.p); return '<li><b>'+FP.GROWTH_LABELS[o.q.n]+'</b>'+(a?esc(a[0]):'Skipped')+'</li>';}).join('')+'</ul>';
+  }
+  h += '<div id="savebox"></div><div class="actions">';
+  if(todo) h += '<a class="btn navy" href="#'+todo.id+'">Continue to '+(todo.first===todo.last?'question '+todo.first:'questions '+todo.first+'–'+todo.last)+'</a>';
+  h += '<a class="btn gold" href="profile.html">See my profile</a><button class="btn ghost" id="again">Retake this set</button></div>';
+  if(!todo && nxt && !nxt.released) h += '<p style="margin:16px 0 0"><b>Next:</b> questions '+nxt.first+'–'+nxt.last+(nxt.open?' open on '+FP.pretty(nxt.open):' are coming soon')+'.</p>';
+  h += '<p class="fine">'+FPPILOT+'</p></div>';
+  app.innerHTML = h;
+  setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
+  lastResult = {quizId:quiz.id, topic:quiz.topic, title:quiz.title, date:quiz.date, picks:picks.slice(), counts:c, top:top};
+  queue(lastResult);
+  renderSave(); renderMore();
+  document.getElementById('again').onclick=start;
+  window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});
+}
+function queue(r){
+  try{ const q=JSON.parse(localStorage.getItem('5l_queue')||'[]').filter(x=>x.quizId!==r.quizId); q.push(r); localStorage.setItem('5l_queue',JSON.stringify(q)); }catch(e){}
+}
 function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function pending(){try{return JSON.parse(localStorage.getItem('5l_pending')||'null');}catch(e){return null;}}
+function pending(){try{const q=JSON.parse(localStorage.getItem('5l_queue')||'[]');return q.length?q:null;}catch(e){return null;}}
 async function flushPending(){
   const F = window.FiveL, p = pending();
   if(!F||!F.enabled||!F.user||!p) return false;
-  try{ await F.saveResult(p); localStorage.removeItem('5l_pending'); return true; }catch(e){ console.error(e); return false; }
+  try{ for(const r of p){ await F.saveResult(r); savedIds[r.quizId]=true; } localStorage.removeItem('5l_queue'); return true; }catch(e){ console.error(e); return false; }
 }
 function renderSave(){
   const box = document.getElementById('savebox'); if(!box) return;
@@ -298,11 +380,11 @@ function renderSave(){
   if(!F.enabled){ box.innerHTML=''; return; }
   if(F.user){
     box.innerHTML='<div class="save"><p class="ok" style="margin:0">Saving to your private 5Lights profile…</p></div>';
-    flushPending().then(ok=>{ box.innerHTML='<div class="save">'+(ok||!pending()?'<p class="ok" style="margin:0 0 6px">✓ Saved to your private 5Lights profile.</p><p style="margin:0">Each weekly quiz adds to your running 5 Lights profile. <a href="profile.html">View my profile</a></p>':'<p style="margin:0">We couldn’t save this just now. Please try again in a moment.</p>')+'</div>'; });
+    flushPending().then(ok=>{ box.innerHTML='<div class="save">'+(ok||!pending()?'<p class="ok" style="margin:0 0 6px">✓ Saved to your private 5Lights profile.</p><p style="margin:0">Each quiz adds to your private 5 Lights profile. <a href="profile.html">View my profile</a></p>':'<p style="margin:0">We couldn’t save this just now. Please try again in a moment.</p>')+'</div>'; });
     return;
   }
   box.innerHTML='<div class="save"><h3>Keep a private record of your answers</h3>'+
-   '<p style="margin:0">Sign in to save this result. Each weekly quiz builds your running 5 Lights profile, and only you can see it.</p>'+
+   '<p style="margin:0">Sign in to save this result. Each quiz builds your private 5 Lights profile, and only you can see it.</p>'+
    '<form id="lf"><input type="email" id="em" required placeholder="you@company.com" aria-label="Email address"><button class="btn navy" type="submit">Email me a sign-in link</button></form>'+
    '<p style="margin:10px 0 0"><button class="btn ghost" id="gg" type="button">Sign in with Google</button></p><p class="fine" id="lmsg" style="margin-top:10px">No password needed.</p><p class="fine" style="margin-top:4px">By signing in you agree to our <a href="privacy.html">privacy policy and terms</a>.</p></div>';
   document.getElementById('lf').onsubmit=async(ev)=>{ev.preventDefault();const em=document.getElementById('em').value.trim();const m=document.getElementById('lmsg');
@@ -313,7 +395,8 @@ function renderSave(){
   if(window.FiveL && window.FiveL.onChange){ window.FiveL.onChange(u=>{
       const np=document.getElementById('navprof'); if(np) np.style.display=(window.FiveL.enabled?'':'none');
       if(u && !document.getElementById('savebox')){ const p=pending(); if(p) flushPending(); }
-      renderSave(); }); }
+      renderSave();
+      if(u && window.FiveL.loadResults) window.FiveL.loadResults().then(rs=>{ rs.forEach(r=>{ if(FP&&FP.isFP(r.quizId)) savedIds[r.quizId]=true; }); renderMore(); }).catch(()=>{}); }); }
   else setTimeout(waitAccounts,50);
 })();
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400);}
