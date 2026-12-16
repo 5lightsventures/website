@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#234A65">
+<meta name="theme-color" content="#153D35">
 <meta property="og:site_name" content="5Lights Ventures">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My 5Lights profile · 5Lights Ventures">
@@ -24,17 +24,15 @@
 <!-- /5L meta -->
 <meta name="robots" content="noindex">
 <meta name="description" content="A new 5-question quiz every week reveals which of the 5 Lights you lead with: Secret, Model, Market, Team or Resources.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#234A65;--ink:#1E2D3B;--gold:#E3CF9F;--glow:#F6E3A8;--bronze:#806321;--sand:#FFF8E9;--mist:#DCE8F2;--slate:#3B4C5C;--line:#E6DCC4}
+:root{--navy:#153D35;--ink:#1C2B27;--gold:#E7CB8C;--glow:#F6E3A8;--bronze:#7E6230;--sand:#F6F2E6;--mist:#E4E9E2;--slate:#55665F;--line:#E6DCC4}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Source Sans 3',Calibri,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#FAF8F2;font-size:17px;line-height:1.55}
 a{color:var(--bronze)}a:hover{color:var(--navy)}
-.serif{font-family:'Source Serif 4',Georgia,serif}
+.serif{font-family:Georgia,'Times New Roman',serif}
 header{background:var(--navy);color:#fff}
 nav{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.brand{color:#fff;text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-size:39px;line-height:1.1}
+.brand{color:#fff;text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:39px;line-height:1.1}
 .brand span{color:var(--gold)}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px;font-weight:600}
 .links a{color:var(--mist);text-decoration:none}
@@ -42,26 +40,26 @@ nav{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap
 .links a.box{color:#fff;border:2px solid var(--gold);padding:9px 18px;border-radius:8px}
 main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
 .kicker{margin:0 0 8px;color:var(--bronze);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
-h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
+h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
 .lede{margin:0 0 26px;font-size:19px;color:var(--slate)}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(35,74,101,.08)}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(21,61,53,.08)}
 .art{background:var(--navy);display:block;width:100%;height:auto}
 .body{padding:26px 28px 30px}
 .lamps{display:flex;gap:10px;align-items:center;margin:0 0 18px}
-.lamp{width:18px;height:18px;border-radius:50%;background:#C9D6E1;transition:all .35s}
+.lamp{width:18px;height:18px;border-radius:50%;background:#CBD5CC;transition:all .35s}
 .lamp.on{background:var(--glow);box-shadow:0 0 0 4px rgba(246,227,168,.35),0 0 14px rgba(184,148,67,.6)}
 .progress{font-size:14px;font-weight:700;color:var(--bronze);margin-left:auto}
-.q{margin:0 0 18px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
+.q{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
-.opt:hover{border-color:#B89443;background:var(--sand)}
+.opt:hover{border-color:#B38B49;background:var(--sand)}
 .opt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
-.opt.picked{border-color:var(--navy);background:#EAF3FA}
+.opt.picked{border-color:var(--navy);background:#EEF1EA}
 .opt.picked .let{background:var(--navy);color:#fff}
 .opt[disabled]{cursor:default}
 .opt[disabled]:not(.picked){opacity:.55}
-.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B89443;background:var(--sand);border-radius:0 10px 10px 0}
+.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}
 .reveal.show{display:block;animation:fade .35s ease}
 .reveal b{color:var(--navy)}
 .next{margin-top:16px;display:none;background:var(--navy);color:#fff;border:0;font:inherit;font-weight:700;padding:13px 26px;border-radius:8px;cursor:pointer}
@@ -73,13 +71,13 @@ h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;fo
 .start{text-align:center}
 .start .btn{font-size:19px;padding:15px 34px}
 .meta{color:var(--slate);font-size:15px;margin:14px 0 0}
-.result h2{margin:4px 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
+.result h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
 .tag{font-size:19px;color:var(--slate);margin:0 0 18px}
 .bars{display:grid;gap:9px;margin:20px 0 22px}
 .bar{display:grid;grid-template-columns:96px 1fr 26px;gap:10px;align-items:center;font-size:15px;font-weight:600}
-.track{height:12px;border-radius:6px;background:#EEF2F6;overflow:hidden}
-.fill{height:100%;width:0;border-radius:6px;background:#B9CCDC;transition:width .9s ease}
-.bar.top .fill{background:linear-gradient(90deg,#B89443,var(--glow))}
+.track{height:12px;border-radius:6px;background:#ECEEE6;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:#C3CEC6;transition:width .9s ease}
+.bar.top .fill{background:linear-gradient(90deg,#B38B49,var(--glow))}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
 .box2{background:var(--sand);border-radius:10px;padding:14px 16px}
 .box2 h3{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--bronze)}
@@ -89,36 +87,51 @@ h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;fo
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.qlist li{padding:12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.qlist a{font-weight:700;text-decoration:none}.qlist span{color:var(--slate);font-size:14px}
-.save{margin-top:22px;padding:18px 20px;border:2px dashed #B89443;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+.save{margin-top:22px;padding:18px 20px;border:2px dashed #B38B49;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
 footer{background:var(--navy);color:var(--mist);font-size:14px}
 footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.cols{grid-template-columns:1fr}.brand{font-size:30px}.body{padding:22px 18px 24px}.result h2{font-size:34px}}
-.fps{margin:6px 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--sand)}.fps h3.t{margin:0 0 4px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:28px;color:var(--navy)}.fps h4{margin:20px 0 4px;font-size:17px;color:var(--navy)}.fps .meter{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:10px 0 4px}.fps .meter i{display:block;height:100%;background:#B89443}.fps .ans{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}.fps .ans li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.fps .ans b{display:block;font-size:14px;color:var(--bronze)}
+.fps{margin:6px 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--sand)}.fps h3.t{margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:28px;color:var(--navy)}.fps h4{margin:20px 0 4px;font-size:17px;color:var(--navy)}.fps .meter{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:10px 0 4px}.fps .meter i{display:block;height:100%;background:#B38B49}.fps .ans{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}.fps .ans li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.fps .ans b{display:block;font-size:14px;color:var(--bronze)}
+</style>
+<style>
+.sh,.sh *,.sh-foot,.sh-foot *{box-sizing:border-box}
+header.sh{background:#FAF8F2;color:#153D35;border-bottom:1px solid #DEDFD5;position:relative;z-index:10;font-family:Arial,Helvetica,sans-serif}
+.sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-bar{display:flex;align-items:center;justify-content:space-between;min-height:86px;gap:24px}
+.sh a{color:#153D35;text-decoration:none}
+.sh-brand{display:flex;align-items:center;gap:11px;flex:none;color:#153D35;text-decoration:none}
+.sh-brand svg{width:44px;height:44px}
+.sh-brand span{font-family:Georgia,'Times New Roman',serif;font-size:31px;letter-spacing:-1.8px;line-height:1;font-weight:bold;color:#153D35}
+.sh-brand small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:4.2px;margin-top:6px}
+header.sh nav.sh-nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600;max-width:none;margin:0;padding:0;flex-wrap:nowrap}
+.sh-nav a{white-space:nowrap}.sh-nav a:hover{color:#94703a}.sh-nav a[aria-current]{color:#94703a}
+.sh .sh-prof{color:#60716A;font-size:12px}
+.sh .sh-btn{display:inline-flex;align-items:center;background:#153D35;border:1px solid #153D35;color:#FFFEFA;padding:9px 15px;min-height:40px;font-size:12px;font-weight:700}
+.sh .sh-btn.sh-ghost{background:transparent;color:#153D35;border-color:#9DA99E}
+.sh-mob{display:none}
+.sh-mob summary{list-style:none;cursor:pointer;font-weight:700;font-size:13px;border:1px solid #DEDFD5;padding:9px 13px}
+.sh-mob summary::-webkit-details-marker{display:none}
+.sh-mob div{position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#FFFEFA;border:1px solid #DEDFD5;box-shadow:0 8px 20px #122c2520;padding:12px;display:grid;gap:4px}
+.sh-mob a{padding:9px;font-size:14px}
+.sh-hero{background:#153D35;color:#fff}
+footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.sh-foot div{max-width:none;margin:0;padding:0}
+.sh-foot .sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-foot a{color:#153D35;text-decoration:none}
+.sh-foot .sh-fmain{display:flex;justify-content:space-between;gap:32px;align-items:start;padding-bottom:29px}
+.sh-foot .sh-fmain p{font-size:12px;margin:12px 0 0;color:#60716A}
+.sh-foot .sh-flinks{display:flex;flex-wrap:wrap;gap:10px 24px;max-width:560px}
+.sh-foot .sh-fbot{padding-top:15px;border-top:1px solid #CED5CA;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:#647268}
+.sh-foot .sh-fbot p{margin:0}.sh-foot .sh-fbot a{color:inherit}
+@media(max-width:1250px){header.sh nav.sh-nav{gap:13px;font-size:12px}.sh .sh-btn{padding:9px 11px}}
+@media(max-width:1100px){.sh-in{padding:0 28px}.sh-foot .sh-in{padding:0 28px}header.sh nav.sh-nav{display:none}.sh-mob{display:block;position:relative}.sh-bar{min-height:72px}}
+@media(max-width:700px){.sh-foot .sh-fmain{flex-direction:column}}
+@media(max-width:500px){.sh-in,.sh-foot .sh-in{padding:0 19px}.sh-brand span{font-size:28px}.sh-brand svg{width:38px;height:38px}.sh-foot .sh-fbot{flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
-  <nav aria-label="Main">
-    <a class="brand" href="index.html">5Lights <span>Ventures</span></a>
-    <div class="links" style="gap:8px 14px">
-      <a class="cta" href="share.html">Share your story</a>
-      <span style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center">
-        <a class="box" href="tools.html">Business assessment and coaching tools</a>
-        <a class="cta" href="female-founders.html">For Female Founders Only</a>
-      </span>
-    </div>
-    <div class="links" style="flex-basis:100%">
-      <a href="index.html#lights">The 5 Lights</a>
-      <a href="index.html#stories">Stories</a>
-      <a href="articles.html">Articles</a>
-      <a href="quiz.html">Founder quiz</a>
-      <a href="profile.html" id="navprof" aria-current="page" style="color:#fff">My profile</a>
-      <a href="index.html#how">How it works</a>
-      <a href="about.html">About us</a>
-    </div>
-  </nav>
-</header>
+<header class="sh"><div class="sh-in sh-bar"><a class="sh-brand" href="index.html" aria-label="5Lights Ventures home"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><nav class="sh-nav" aria-label="Main"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a class="sh-prof" href="profile.html" id="navprof">My profile</a><a class="sh-btn sh-ghost" href="share.html">Share your story</a><a class="sh-btn" href="tools.html">VentureScan ↗</a></nav><details class="sh-mob"><summary>Menu ☰</summary><div><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a href="profile.html">My profile</a><a href="share.html">Share your story</a><a href="tools.html">VentureScan ↗</a></div></details></div></header>
 
 <main>
   <p class="kicker">Private to you</p>
@@ -126,7 +139,7 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
   <p class="lede">Your Founder Profile and every quiz you take are saved here, showing which of the 5 Lights you lead with and where you want to grow.</p>
   <div id="pf" class="card" aria-live="polite"><div class="body"><p style="margin:0">Loading…</p></div></div>
 </main>
-<footer><div>© 5Lights Ventures · <a href="index.html" style="color:var(--gold)">Home</a> · <a href="share.html" style="color:var(--gold)">Share your story</a> · <a href="privacy.html" style="color:var(--gold)">Privacy and terms</a></div></footer>
+<footer class="sh-foot"><div class="sh-in"><div class="sh-fmain"><div><a class="sh-brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><p>Illuminating entrepreneurial potential.</p></div><div class="sh-flinks"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#community">Community</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="quiz.html">Founder quiz</a><a href="profile.html">My profile</a><a href="about.html">About us</a><a href="mailto:stories@5lightsventures.com">Contact</a><a href="privacy.html">Privacy and terms</a></div></div><div class="sh-fbot"><p>© 2026 5Lights Ventures</p><p><a href="mailto:stories@5lightsventures.com">stories@5lightsventures.com</a></p></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="lights.js"></script>
@@ -192,8 +205,8 @@ async function show(F){
   const top=ranked[0], second=ranked[1], L=LIGHTS[top], max=Math.max(...ORDER.map(k=>c[k]),1);
   const low=ranked[ranked.length-1], G=LIGHTS[low];
   const topics=[...new Set(rs.map(r=>r.topic||r.title).filter(Boolean))];
-  let h=fpHtml?'':'<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>'+
-    ORDER.map((k,n)=>{const x=110+n*140, s=c[k]/max, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(36+40*s)+'" fill="#F6E3A8" opacity="'+(0.06+0.18*s).toFixed(2)+'"/><circle cx="'+x+'" cy="100" r="'+(12+14*s)+'" fill="'+(on?'#FFF3CF':(s>0?'#F6E3A8':'#B9CCDC'))+'"/><text x="'+x+'" y="'+(on?178:168)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#DCE8F2')+'">'+LIGHTS[k].name+'</text>';}).join('')+'</svg>';
+  let h=fpHtml?'':'<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#153D35"/>'+
+    ORDER.map((k,n)=>{const x=110+n*140, s=c[k]/max, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(36+40*s)+'" fill="#F6E3A8" opacity="'+(0.06+0.18*s).toFixed(2)+'"/><circle cx="'+x+'" cy="100" r="'+(12+14*s)+'" fill="'+(on?'#FFF3CF':(s>0?'#F6E3A8':'#C3CEC6'))+'"/><text x="'+x+'" y="'+(on?178:168)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#E4E9E2')+'">'+LIGHTS[k].name+'</text>';}).join('')+'</svg>';
   h+='<div class="body result">'+bar+fpHtml+(fpHtml?'<h3 style="margin:8px 0 0;font-family:\'Source Serif 4\',Georgia,serif;font-weight:400;font-size:28px;color:var(--navy)">Weekly quizzes</h3>':'')+'<p class="kicker" style="margin:10px 0 0">Across '+rs.length+' quiz'+(rs.length>1?'zes':'')+', you lead with '+L.name+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>'+
     '<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===top?' top':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(total?c[k]/total*100:0).toFixed(1)+'"></div></div><span>'+(total?Math.round(c[k]/total*100):0)+'%</span></div>').join('')+'</div>'+
     (c[second]>0?'<p style="margin:0 0 16px">Your second light is <b>'+LIGHTS[second].name+'</b>. Together they are your natural edge.</p>':'')+

@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#234A65">
+<meta name="theme-color" content="#153D35">
 <meta property="og:site_name" content="5Lights Ventures">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The 9 minute quiz · 5Lights Founder Aptitude Quiz">
@@ -24,38 +24,36 @@
 <!-- /5L meta -->
 <meta name="claude:search" content="The 5Lights Founder Aptitude Quiz: 25 multiple-choice questions in 5 parts of 5, each answer tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end the founder gets a personal profile with a chart of their Lights, natural strengths, areas to develop and the kinds of cofounders who would complement them. Navy and gold quiz cards with illustrations.">
 <meta name="description" content="25 questions that build your personal 5Lights founder profile: your natural strengths, areas to develop and the cofounders who would complement you.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#234A65;--ink:#1E2D3B;--gold:#E3CF9F;--glow:#F6E3A8;--bronze:#806321;--sand:#FFF8E9;--mist:#DCE8F2;--slate:#3B4C5C;--line:#E6DCC4}
+:root{color-scheme:light;--navy:#153D35;--ink:#1C2B27;--gold:#E7CB8C;--glow:#F6E3A8;--bronze:#7E6230;--sand:#F6F2E6;--mist:#E4E9E2;--slate:#55665F;--line:#E6DCC4}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:'Source Sans 3',Calibri,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;overflow-x:clip}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#FAF8F2;font-size:17px;line-height:1.55;overflow-x:clip}
 a{color:var(--bronze)}
-.serif{font-family:'Source Serif 4',Georgia,serif}
+.serif{font-family:Georgia,'Times New Roman',serif}
 header{background:var(--navy);color:#fff}
 nav{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.brand{color:#fff;text-decoration:none;font-family:'Source Serif 4',Georgia,serif;font-size:39px;line-height:1.1}
+.brand{color:#fff;text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:39px;line-height:1.1}
 .brand span{color:var(--gold)}
-.hline{color:var(--gold);font-family:'Source Serif 4',Georgia,serif;font-size:26px;line-height:1.2}
+.hline{color:var(--gold);font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2}
 main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
 .kicker{margin:0 0 8px;color:var(--bronze);font-weight:700;font-size:15px}
-h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
+h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
 .lede{margin:0 0 26px;font-size:19px;color:var(--slate)}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(35,74,101,.08)}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(21,61,53,.08)}
 .art{background:var(--navy);display:block;width:100%;height:auto}
 .body{padding:26px 28px 30px}
 .top{display:flex;align-items:center;gap:14px;margin:0 0 14px}
-.meter{flex:1;height:10px;background:#EEF2F6;border-radius:99px;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,#B89443,var(--glow));transition:width .4s}
+.meter{flex:1;height:10px;background:#ECEEE6;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#B38B49,var(--glow));transition:width .4s}
 .progress{font-size:14px;font-weight:700;color:var(--bronze);white-space:nowrap}
 .part{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--bronze)}
-.q{margin:0 0 18px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
+.q{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:center;width:100%;min-height:44px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover{border-color:#B89443;background:var(--sand)}
+.opt:hover{border-color:#B38B49;background:var(--sand)}
 .opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
-.opt.picked{border-color:var(--navy);background:#EAF3FA}
+.opt.picked{border-color:var(--navy);background:#EEF1EA}
 .opt.picked .let{background:var(--navy);color:#fff}
 .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
 .link{background:none;border:0;font:inherit;font-size:15px;color:var(--slate);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
@@ -69,16 +67,16 @@ h1{margin:0 0 14px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;fo
 .parts li{padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sand);font-size:16px}
 .parts b{color:var(--navy)}
 .fine{font-size:14px;color:var(--slate);margin-top:20px}
-.result h2{margin:4px 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
-.result h3{margin:30px 0 10px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;color:var(--navy)}
+.result h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
+.result h3{margin:30px 0 10px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;color:var(--navy)}
 .tag{font-size:19px;color:var(--slate);margin:0 0 14px}
 .bars{display:grid;gap:9px;margin:14px 0 8px}
 .bar{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px;font-weight:600}
 .bar small{color:var(--slate);font-weight:600}
-.track{height:12px;border-radius:6px;background:#EEF2F6;overflow:hidden}
-.fill{height:100%;width:0;border-radius:6px;background:#B9CCDC;transition:width .9s ease}
-.bar.lead .fill{background:linear-gradient(90deg,#B89443,var(--glow))}
-.bar.low .fill{background:#8FA7BA}
+.track{height:12px;border-radius:6px;background:#ECEEE6;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:#C3CEC6;transition:width .9s ease}
+.bar.lead .fill{background:linear-gradient(90deg,#B38B49,var(--glow))}
+.bar.low .fill{background:#93A79C}
 .shape{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin:18px 0 0}
 .shape b{color:var(--glow)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -98,38 +96,52 @@ footer{background:var(--navy);color:var(--mist);font-size:14px}
 footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 @media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.brand{font-size:30px}.hline{font-size:21px}.body{padding:22px 18px 24px}.result h2{font-size:34px}.bar{grid-template-columns:80px minmax(0,1fr) 72px}}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.qlist li{padding:12px 16px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.qlist a{font-weight:700;text-decoration:none}.qlist span{color:var(--slate);font-size:14px}
-.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B89443;background:var(--sand);border-radius:0 10px 10px 0}.reveal.show{display:block}.reveal b{color:var(--navy)}.opt[disabled]{cursor:default}.opt[disabled]:not(.picked){opacity:.55}
+.reveal{display:none;margin-top:18px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}.reveal.show{display:block}.reveal b{color:var(--navy)}.opt[disabled]{cursor:default}.opt[disabled]:not(.picked){opacity:.55}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .links{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px;font-weight:600}
 .links a{color:var(--mist);text-decoration:none}
 .links a.cta{background:var(--gold);color:var(--ink);padding:11px 20px;border-radius:8px}
 .links a.box{color:#fff;border:2px solid var(--gold);padding:9px 18px;border-radius:8px}
-.save{margin-top:22px;padding:18px 20px;border:2px dashed #B89443;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+.save{margin-top:22px;padding:18px 20px;border:2px dashed #B38B49;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+</style>
+<style>
+.sh,.sh *,.sh-foot,.sh-foot *{box-sizing:border-box}
+header.sh{background:#FAF8F2;color:#153D35;border-bottom:1px solid #DEDFD5;position:relative;z-index:10;font-family:Arial,Helvetica,sans-serif}
+.sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-bar{display:flex;align-items:center;justify-content:space-between;min-height:86px;gap:24px}
+.sh a{color:#153D35;text-decoration:none}
+.sh-brand{display:flex;align-items:center;gap:11px;flex:none;color:#153D35;text-decoration:none}
+.sh-brand svg{width:44px;height:44px}
+.sh-brand span{font-family:Georgia,'Times New Roman',serif;font-size:31px;letter-spacing:-1.8px;line-height:1;font-weight:bold;color:#153D35}
+.sh-brand small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:4.2px;margin-top:6px}
+header.sh nav.sh-nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600;max-width:none;margin:0;padding:0;flex-wrap:nowrap}
+.sh-nav a{white-space:nowrap}.sh-nav a:hover{color:#94703a}.sh-nav a[aria-current]{color:#94703a}
+.sh .sh-prof{color:#60716A;font-size:12px}
+.sh .sh-btn{display:inline-flex;align-items:center;background:#153D35;border:1px solid #153D35;color:#FFFEFA;padding:9px 15px;min-height:40px;font-size:12px;font-weight:700}
+.sh .sh-btn.sh-ghost{background:transparent;color:#153D35;border-color:#9DA99E}
+.sh-mob{display:none}
+.sh-mob summary{list-style:none;cursor:pointer;font-weight:700;font-size:13px;border:1px solid #DEDFD5;padding:9px 13px}
+.sh-mob summary::-webkit-details-marker{display:none}
+.sh-mob div{position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#FFFEFA;border:1px solid #DEDFD5;box-shadow:0 8px 20px #122c2520;padding:12px;display:grid;gap:4px}
+.sh-mob a{padding:9px;font-size:14px}
+.sh-hero{background:#153D35;color:#fff}
+footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.sh-foot div{max-width:none;margin:0;padding:0}
+.sh-foot .sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-foot a{color:#153D35;text-decoration:none}
+.sh-foot .sh-fmain{display:flex;justify-content:space-between;gap:32px;align-items:start;padding-bottom:29px}
+.sh-foot .sh-fmain p{font-size:12px;margin:12px 0 0;color:#60716A}
+.sh-foot .sh-flinks{display:flex;flex-wrap:wrap;gap:10px 24px;max-width:560px}
+.sh-foot .sh-fbot{padding-top:15px;border-top:1px solid #CED5CA;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:#647268}
+.sh-foot .sh-fbot p{margin:0}.sh-foot .sh-fbot a{color:inherit}
+@media(max-width:1250px){header.sh nav.sh-nav{gap:13px;font-size:12px}.sh .sh-btn{padding:9px 11px}}
+@media(max-width:1100px){.sh-in{padding:0 28px}.sh-foot .sh-in{padding:0 28px}header.sh nav.sh-nav{display:none}.sh-mob{display:block;position:relative}.sh-bar{min-height:72px}}
+@media(max-width:700px){.sh-foot .sh-fmain{flex-direction:column}}
+@media(max-width:500px){.sh-in,.sh-foot .sh-in{padding:0 19px}.sh-brand span{font-size:28px}.sh-brand svg{width:38px;height:38px}.sh-foot .sh-fbot{flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
-  <nav aria-label="Main">
-    <a class="brand" href="index.html">5Lights <span>Ventures</span></a>
-    <span class="hline">The 9 minute quiz</span>
-    <div class="links" style="gap:8px 14px">
-      <a class="cta" href="share.html">Share your story</a>
-      <span style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center">
-        <a class="box" href="tools.html">Business assessment and coaching tools</a>
-        <a class="cta" href="female-founders.html">For Female Founders Only</a>
-      </span>
-    </div>
-    <div class="links" style="flex-basis:100%">
-      <a href="index.html#lights">The 5 Lights</a>
-      <a href="index.html#stories">Stories</a>
-      <a href="articles.html">Articles</a>
-      <a href="quiz.html" aria-current="page" style="color:#fff">Founder quiz</a>
-      <a href="profile.html" id="navprof">My profile</a>
-      <a href="index.html#how">How it works</a>
-      <a href="about.html">About us</a>
-    </div>
-  </nav>
-</header>
+<header class="sh"><div class="sh-in sh-bar"><a class="sh-brand" href="index.html" aria-label="5Lights Ventures home"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><nav class="sh-nav" aria-label="Main"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a class="sh-prof" href="profile.html" id="navprof">My profile</a><a class="sh-btn sh-ghost" href="share.html">Share your story</a><a class="sh-btn" href="tools.html">VentureScan ↗</a></nav><details class="sh-mob"><summary>Menu ☰</summary><div><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a href="profile.html">My profile</a><a href="share.html">Share your story</a><a href="tools.html">VentureScan ↗</a></div></details></div></header>
 
 <main>
   <p class="kicker">The 5Lights Founder Aptitude Quiz</p>
@@ -139,7 +151,7 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
   <section id="more" style="margin-top:44px"></section>
 </main>
 
-<footer><div>© 5Lights Ventures · <a href="index.html" style="color:var(--gold)">Home</a> · <a href="share.html" style="color:var(--gold)">Share your story</a> · <a href="privacy.html" style="color:var(--gold)">Privacy and terms</a></div></footer>
+<footer class="sh-foot"><div class="sh-in"><div class="sh-fmain"><div><a class="sh-brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><p>Illuminating entrepreneurial potential.</p></div><div class="sh-flinks"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#community">Community</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="quiz.html">Founder quiz</a><a href="profile.html">My profile</a><a href="about.html">About us</a><a href="mailto:stories@5lightsventures.com">Contact</a><a href="privacy.html">Privacy and terms</a></div></div><div class="sh-fbot"><p>© 2026 5Lights Ventures</p><p><a href="mailto:stories@5lightsventures.com">stories@5lightsventures.com</a></p></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -174,14 +186,14 @@ const LIGHTS = {
 
 const ORDER = ['secret','model','market','team','resources'];
 const ART = {
- sunrise:'<rect width="780" height="300" fill="#234A65"/><circle cx="600" cy="230" r="120" fill="#F6E3A8" opacity=".18"/><circle cx="600" cy="230" r="70" fill="#F6E3A8"/><rect y="220" width="780" height="80" fill="#1B3B52"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E3CF9F"/><rect x="160" y="184" width="10" height="70" fill="#E3CF9F"/><rect x="410" y="184" width="10" height="70" fill="#E3CF9F"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#DCE8F2"/><rect x="300" y="160" width="40" height="10" fill="#DCE8F2"/><path d="M360 150 h40 v20 h-40z" fill="#FFF8E9"/><path d="M400 154 q14 6 0 12" stroke="#FFF8E9" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#DCE8F2" stroke-width="3" fill="none" stroke-linecap="round"/>',
- chess:'<rect width="780" height="300" fill="#234A65"/><g opacity=".25" fill="#DCE8F2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#B9CCDC"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#B9CCDC" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
- fork:'<rect width="780" height="300" fill="#234A65"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E3CF9F" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#234A65" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#DCE8F2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#DCE8F2"/><text x="610" y="90" font-family="Source Serif 4,Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
- pitch:'<rect width="780" height="300" fill="#234A65"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#FFF8E9"/><rect x="230" y="190" width="40" height="30" fill="#B9CCDC"/><rect x="290" y="160" width="40" height="60" fill="#B9CCDC"/><rect x="350" y="120" width="40" height="100" fill="#B89443"/><rect x="410" y="80" width="40" height="140" fill="#E3CF9F"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#234A65" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#234A65"/><rect x="380" y="240" width="20" height="40" fill="#DCE8F2"/><circle cx="640" cy="140" r="18" fill="#DCE8F2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#DCE8F2" stroke-width="10" stroke-linecap="round"/>',
- clock:'<rect width="780" height="300" fill="#234A65"/><circle cx="390" cy="150" r="100" fill="#FFF8E9"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E3CF9F" stroke-width="10"/><g stroke="#234A65" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#234A65" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B89443" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#234A65"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#E3CF9F">FRIDAY</text>',
- shelf:'<rect width="780" height="300" fill="#234A65"/><rect x="180" y="40" width="420" height="230" rx="6" fill="#1B3B52"/><rect x="180" y="140" width="420" height="10" fill="#E3CF9F"/><rect x="180" y="260" width="420" height="10" fill="#E3CF9F"/><g><rect x="200" y="70" width="26" height="70" fill="#F6E3A8"/><rect x="230" y="60" width="22" height="80" fill="#DCE8F2"/><rect x="256" y="80" width="30" height="60" fill="#B89443"/><rect x="292" y="66" width="20" height="74" fill="#B9CCDC"/><rect x="330" y="96" width="80" height="44" rx="4" fill="#FFF8E9"/><path d="M340 128 l18-14 l16 8 l26-18" stroke="#234A65" stroke-width="4" fill="none"/><rect x="430" y="70" width="60" height="70" rx="4" fill="#DCE8F2"/><circle cx="450" cy="98" r="9" fill="#234A65"/><circle cx="472" cy="98" r="9" fill="#234A65"/><path d="M440 128 q20-16 40 0" stroke="#234A65" stroke-width="6" fill="none"/></g><g><rect x="210" y="196" width="60" height="64" rx="4" fill="#F6E3A8"/><rect x="220" y="206" width="40" height="6" fill="#806321"/><rect x="220" y="218" width="30" height="6" fill="#806321"/><rect x="290" y="180" width="24" height="80" fill="#B9CCDC"/><rect x="318" y="170" width="28" height="90" fill="#E3CF9F"/><path d="M400 250 l30-60 l12 6 l-30 60z" fill="#DCE8F2"/><circle cx="520" cy="230" r="28" fill="#B89443"/><circle cx="520" cy="230" r="10" fill="#1B3B52"/></g>',
- badge:'<rect width="780" height="300" fill="#234A65"/><path d="M370 20 h40 v60 h-40z" fill="#B9CCDC"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#FFF8E9"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E3CF9F"/><rect x="250" y="110" width="280" height="16" fill="#E3CF9F"/><text x="390" y="106" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1E2D3B">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="40" fill="#234A65">the founder who…</text><path d="M300 225 h180" stroke="#B9CCDC" stroke-width="4" stroke-dasharray="6 8"/>',
- night:'<rect width="780" height="300" fill="#16303F"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#16303F"/><g fill="#DCE8F2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0F2533"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#234A65"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#DCE8F2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#FFF8E9"/><text x="560" y="210" font-family="Source Serif 4,Georgia,serif" font-size="34" fill="#E3CF9F">z z z ?</text>'
+ sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="230" r="120" fill="#F6E3A8" opacity=".18"/><circle cx="600" cy="230" r="70" fill="#F6E3A8"/><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ chess:'<rect width="780" height="300" fill="#153D35"/><g opacity=".25" fill="#E4E9E2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#C3CEC6"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#C3CEC6" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
+ fork:'<rect width="780" height="300" fill="#153D35"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E7CB8C" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#153D35" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#E4E9E2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#E4E9E2"/><text x="610" y="90" font-family="Source Serif 4,Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
+ pitch:'<rect width="780" height="300" fill="#153D35"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#F6F2E6"/><rect x="230" y="190" width="40" height="30" fill="#C3CEC6"/><rect x="290" y="160" width="40" height="60" fill="#C3CEC6"/><rect x="350" y="120" width="40" height="100" fill="#B38B49"/><rect x="410" y="80" width="40" height="140" fill="#E7CB8C"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#153D35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#153D35"/><rect x="380" y="240" width="20" height="40" fill="#E4E9E2"/><circle cx="640" cy="140" r="18" fill="#E4E9E2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#E4E9E2" stroke-width="10" stroke-linecap="round"/>',
+ clock:'<rect width="780" height="300" fill="#153D35"/><circle cx="390" cy="150" r="100" fill="#F6F2E6"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E7CB8C" stroke-width="10"/><g stroke="#153D35" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#153D35" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B38B49" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#153D35"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#E7CB8C">FRIDAY</text>',
+ shelf:'<rect width="780" height="300" fill="#153D35"/><rect x="180" y="40" width="420" height="230" rx="6" fill="#1A4A40"/><rect x="180" y="140" width="420" height="10" fill="#E7CB8C"/><rect x="180" y="260" width="420" height="10" fill="#E7CB8C"/><g><rect x="200" y="70" width="26" height="70" fill="#F6E3A8"/><rect x="230" y="60" width="22" height="80" fill="#E4E9E2"/><rect x="256" y="80" width="30" height="60" fill="#B38B49"/><rect x="292" y="66" width="20" height="74" fill="#C3CEC6"/><rect x="330" y="96" width="80" height="44" rx="4" fill="#F6F2E6"/><path d="M340 128 l18-14 l16 8 l26-18" stroke="#153D35" stroke-width="4" fill="none"/><rect x="430" y="70" width="60" height="70" rx="4" fill="#E4E9E2"/><circle cx="450" cy="98" r="9" fill="#153D35"/><circle cx="472" cy="98" r="9" fill="#153D35"/><path d="M440 128 q20-16 40 0" stroke="#153D35" stroke-width="6" fill="none"/></g><g><rect x="210" y="196" width="60" height="64" rx="4" fill="#F6E3A8"/><rect x="220" y="206" width="40" height="6" fill="#7E6230"/><rect x="220" y="218" width="30" height="6" fill="#7E6230"/><rect x="290" y="180" width="24" height="80" fill="#C3CEC6"/><rect x="318" y="170" width="28" height="90" fill="#E7CB8C"/><path d="M400 250 l30-60 l12 6 l-30 60z" fill="#E4E9E2"/><circle cx="520" cy="230" r="28" fill="#B38B49"/><circle cx="520" cy="230" r="10" fill="#1A4A40"/></g>',
+ badge:'<rect width="780" height="300" fill="#153D35"/><path d="M370 20 h40 v60 h-40z" fill="#C3CEC6"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#F6F2E6"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E7CB8C"/><rect x="250" y="110" width="280" height="16" fill="#E7CB8C"/><text x="390" y="106" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1C2B27">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="40" fill="#153D35">the founder who…</text><path d="M300 225 h180" stroke="#C3CEC6" stroke-width="4" stroke-dasharray="6 8"/>',
+ night:'<rect width="780" height="300" fill="#102D28"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#102D28"/><g fill="#E4E9E2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0C2420"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#153D35"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#E4E9E2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#F6F2E6"/><text x="560" y="210" font-family="Source Serif 4,Georgia,serif" font-size="34" fill="#E7CB8C">z z z ?</text>'
 };
 
 
@@ -345,8 +357,8 @@ function result(){
   else if(c[lead]-c[second]<=1) shape = '<b>A dual-lead profile.</b> '+L.name+' and '+L2.name+' are nearly equal. You draw on both, which is an unusual and useful combination.';
   else shape = '<b>A clear lead with support.</b> You lead with '+L.name+', backed by '+L2.name+'. Together they are your natural edge.';
 
-  let h = '<svg class="art" viewBox="0 0 780 220" role="img" aria-label="The 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#234A65"/>' +
-     ORDER.map((k,n)=>{const x=110+n*140, r=c[k]/total, big=k===lead; return '<circle cx="'+x+'" cy="100" r="'+(30+r*110).toFixed(0)+'" fill="#F6E3A8" opacity="'+(big?.22:.08)+'"/><circle cx="'+x+'" cy="100" r="'+(10+r*45).toFixed(0)+'" fill="'+(big?'#FFF3CF':'#B9CCDC')+'"/><text x="'+x+'" y="'+(big?178:170)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(big?20:16)+'" fill="'+(big?'#F6E3A8':'#DCE8F2')+'">'+LIGHTS[k].name+'</text>';}).join('') + '</svg>';
+  let h = '<svg class="art" viewBox="0 0 780 220" role="img" aria-label="The 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#153D35"/>' +
+     ORDER.map((k,n)=>{const x=110+n*140, r=c[k]/total, big=k===lead; return '<circle cx="'+x+'" cy="100" r="'+(30+r*110).toFixed(0)+'" fill="#F6E3A8" opacity="'+(big?.22:.08)+'"/><circle cx="'+x+'" cy="100" r="'+(10+r*45).toFixed(0)+'" fill="'+(big?'#FFF3CF':'#C3CEC6')+'"/><text x="'+x+'" y="'+(big?178:170)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(big?20:16)+'" fill="'+(big?'#F6E3A8':'#E4E9E2')+'">'+LIGHTS[k].name+'</text>';}).join('') + '</svg>';
 
   h += '<div class="body result"><p class="kicker" style="margin:0">Your 5Lights founder profile · you lead with '+L.name+'</p><h2>'+L.who+' <span style="color:var(--bronze);font-size:.6em">with '+L2.name+' as your second Light</span></h2><p class="tag">'+L.tag+'</p>';
   h += '<div class="bars">'+ranked.map(k=>'<div class="bar'+(k===lead?' lead':dev.includes(k)?' low':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/total*100)+'"></div></div><small>'+c[k]+' of '+N+'</small></div>').join('')+'</div>';
