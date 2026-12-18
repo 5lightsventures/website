@@ -11,18 +11,18 @@
 <meta name="theme-color" content="#153D35">
 <meta property="og:site_name" content="5Lights Ventures">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The 9 minute quiz · 5Lights Founder Aptitude Quiz">
+<meta property="og:title" content="The 9 minute quiz · 5Lights Founder Profile Quiz">
 <meta property="og:description" content="25 questions that show which of the 5 Lights you lead with, your strengths, your areas to develop and the cofounders who would complete your team.">
 <meta property="og:url" content="https://5lightsventures.com/quiz.html">
 <meta property="og:image" content="https://5lightsventures.com/og-quiz.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The 9 minute quiz · 5Lights Founder Aptitude Quiz">
+<meta name="twitter:title" content="The 9 minute quiz · 5Lights Founder Profile Quiz">
 <meta name="twitter:description" content="25 questions that show which of the 5 Lights you lead with, your strengths, your areas to develop and the cofounders who would complete your team.">
 <meta name="twitter:image" content="https://5lightsventures.com/og-quiz.png">
 <!-- /5L meta -->
-<meta name="claude:search" content="The 5Lights Founder Aptitude Quiz: 25 multiple-choice questions in 5 parts of 5, each answer tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end the founder gets a personal profile with a chart of their Lights, natural strengths, areas to develop and the kinds of cofounders who would complement them. Navy and gold quiz cards with illustrations.">
+<meta name="claude:search" content="The 5Lights Founder Profile Quiz: 25 multiple-choice questions in 5 parts of 5, each answer tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end the founder gets a personal profile with a chart of their Lights, natural strengths, areas to develop and the kinds of cofounders who would complement them. Navy and gold quiz cards with illustrations.">
 <meta name="description" content="25 questions that build your personal 5Lights founder profile: your natural strengths, areas to develop and the cofounders who would complement you.">
 <style>
 :root{color-scheme:light;--navy:#153D35;--ink:#1C2B27;--gold:#E7CB8C;--glow:#F6E3A8;--bronze:#7E6230;--sand:#F6F2E6;--mist:#E4E9E2;--slate:#55665F;--line:#E6DCC4}
@@ -144,7 +144,7 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
 <header class="sh"><div class="sh-in sh-bar"><a class="sh-brand" href="index.html" aria-label="5Lights Ventures home"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><nav class="sh-nav" aria-label="Main"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a class="sh-prof" href="profile.html" id="navprof">My profile</a><a class="sh-btn sh-ghost" href="share.html">Share your story</a><a class="sh-btn" href="tools.html">VentureScan ↗</a></nav><details class="sh-mob"><summary>Menu ☰</summary><div><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="index.html#community">Community</a><a href="about.html">About</a><a href="profile.html">My profile</a><a href="share.html">Share your story</a><a href="tools.html">VentureScan ↗</a></div></details></div></header>
 
 <main>
-  <p class="kicker">The 5Lights Founder Aptitude Quiz</p>
+  <p class="kicker">The 5Lights Founder Profile Quiz</p>
   <h1>Discover your entrepreneurial profile</h1>
   <p class="lede">25 questions about how you see opportunities, make decisions, lead people, handle pressure and find your drive. Your answers build a personal profile of your strengths, your areas to develop and the cofounders who would complete your team.</p>
   <div id="app" class="card" aria-live="polite"></div>
@@ -382,7 +382,7 @@ function result(){
   h += '<p class="fine">This profile describes the choices you made in this quiz. It is for your own reflection and development, not an assessment of your venture. It is designed to grow into coaching, networking and VentureScan from 5Lights Ventures.</p></div>';
   app.innerHTML = h;
   setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
-  queue({quizId:'aptitude', topic:'Founder Aptitude Quiz', title:'The 5Lights Founder Aptitude Quiz', date:new Date().toISOString().slice(0,10), picks:picks.slice(), counts:c, top:lead});
+  queue({quizId:'aptitude', topic:'Founder Profile Quiz', title:'The 5Lights Founder Profile Quiz', date:new Date().toISOString().slice(0,10), picks:picks.slice(), counts:c, top:lead});
   renderSave();
   document.getElementById('again').onclick=()=>{ clearState(); picks=[]; i=0; ask(); };
   document.getElementById('cp').onclick=()=>{
@@ -493,7 +493,7 @@ function renderMore(){
   const el=document.getElementById('more'); if(!el) return;
   el.innerHTML='<h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px;margin:0 0 12px">Weekly quizzes</h2><ul class="qlist">'+
     QUIZZES.map(q=>'<li><a href="#'+q.id+'">'+q.title+'</a> <span>'+q.topic+' · '+q.date+'</span></li>').join('')+'</ul>'+
-    '<p class="fine">A new short quiz every week. <a href="#">Back to the Founder Aptitude Quiz</a></p>';
+    '<p class="fine">A new short quiz every week. <a href="#">Back to the Founder Profile Quiz</a></p>';
 }
 function weekly(q){
   let wi=0, wp=[]; const WN=q.questions.length;
@@ -518,8 +518,8 @@ function weekly(q){
     let h='<div class="body result"><p class="kicker" style="margin:0">'+(WN===1?'Your answer leans toward ':'You lead with ')+L.name+' · '+q.topic+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>';
     if(WN>1) h+='<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===lead?' lead':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/WN*100)+'"></div></div><small>'+c[k]+' of '+WN+'</small></div>').join('')+'</div>';
     h+='<div class="cols" style="margin-top:14px"><div class="box2"><h4>Your strengths</h4><ul>'+L.strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div class="box2"><h4>Watch out for</h4><p style="margin:0">'+L.blind+'</p></div></div>'+
-      '<div class="actions"><button class="btn ghost" id="again2">Retake this quiz</button><a class="btn navy" href="#">Take the full Founder Aptitude Quiz</a></div>'+
-      '<p class="fine">This quiz is for reflection, not a formal assessment. The 25-question Founder Aptitude Quiz gives you a full profile.</p></div>';
+      '<div class="actions"><button class="btn ghost" id="again2">Retake this quiz</button><a class="btn navy" href="#">Take the full Founder Profile Quiz</a></div>'+
+      '<p class="fine">This quiz is for reflection, not a formal assessment. The 25-question Founder Profile Quiz gives you a full profile.</p></div>';
     app.innerHTML=h;
     setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
     document.getElementById('again2').onclick=()=>{ wi=0; wp=[]; ask2(); };

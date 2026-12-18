@@ -204,7 +204,7 @@ async function show(F){
   const ranked = ORDER.slice().sort((a,b)=>c[b]-c[a] || order.indexOf(a)-order.indexOf(b));
   const top=ranked[0], second=ranked[1], L=LIGHTS[top], max=Math.max(...ORDER.map(k=>c[k]),1);
   const low=ranked[ranked.length-1], G=LIGHTS[low];
-  const topics=[...new Set(rs.map(r=>r.topic||r.title).filter(Boolean))];
+  const topics=[...new Set(rs.map(r=>r.quizId==='aptitude'?'Founder Profile Quiz':(r.topic||r.title)).filter(Boolean))];
   let h=fpHtml?'':'<svg class="art" viewBox="0 0 780 220" role="img" aria-label="Your 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#153D35"/>'+
     ORDER.map((k,n)=>{const x=110+n*140, s=c[k]/max, on=k===top; return '<circle cx="'+x+'" cy="100" r="'+(36+40*s)+'" fill="#F6E3A8" opacity="'+(0.06+0.18*s).toFixed(2)+'"/><circle cx="'+x+'" cy="100" r="'+(12+14*s)+'" fill="'+(on?'#FFF3CF':(s>0?'#F6E3A8':'#C3CEC6'))+'"/><text x="'+x+'" y="'+(on?178:168)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(on?20:16)+'" fill="'+(on?'#F6E3A8':'#E4E9E2')+'">'+LIGHTS[k].name+'</text>';}).join('')+'</svg>';
   h+='<div class="body result">'+bar+fpHtml+(fpHtml?'<h3 style="margin:8px 0 0;font-family:\'Source Serif 4\',Georgia,serif;font-weight:400;font-size:28px;color:var(--navy)">Weekly quizzes</h3>':'')+'<p class="kicker" style="margin:10px 0 0">Across '+rs.length+' quiz'+(rs.length>1?'zes':'')+', you lead with '+L.name+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>'+
