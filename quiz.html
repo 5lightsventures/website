@@ -55,6 +55,15 @@ h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;f
 .opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
 .opt.picked{border-color:var(--navy);background:#EEF1EA}
 .opt.picked .let{background:var(--navy);color:#fff}
+.opt.off{opacity:.5;cursor:default}.opt.off:hover{border-color:var(--line);background:#fff}
+.lt{font:inherit;font-weight:700;color:var(--navy);background:#FFF3CF;border:0;border-bottom:2px solid #B38B49;border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer}
+.lt:hover,.lt[aria-expanded="true"]{background:#FFDD6E}
+.lt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.lthint{margin:-6px 0 12px;font-size:15px;color:var(--slate)}
+.ltbox{margin:0 0 22px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}
+.ltbox h3{margin:0 0 6px;font-size:22px;color:var(--navy)}.ltbox p{margin:0 0 8px}.ltbox .lq{font-weight:700;color:var(--navy);margin:0}
+.hint{margin:-8px 0 14px;font-size:16px;font-weight:600;color:var(--slate)}
+.btn:disabled{opacity:.4;cursor:default}
 .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
 .link{background:none;border:0;font:inherit;font-size:15px;color:var(--slate);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
 .btn{display:inline-block;font:inherit;font-weight:700;padding:13px 24px;min-height:44px;border-radius:8px;cursor:pointer;text-decoration:none;border:0}
@@ -63,6 +72,7 @@ h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;f
 .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:11px 22px}
 .start{text-align:center}
 .start .btn{font-size:19px;padding:15px 34px}
+.start .btn.navy{background:#FFDD6E;color:var(--ink)}.start .btn.navy:hover{background:#F7CF4F}
 .parts{list-style:none;margin:6px auto 22px;padding:0;display:grid;gap:6px;max-width:440px;text-align:left}
 .parts li{padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sand);font-size:16px}
 .parts b{color:var(--navy)}
@@ -145,11 +155,12 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
 
 <main>
   <p class="kicker">The 5Lights Founder Profile Quiz</p>
-  <h1>Understanding you</h1>
-  <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights, you will see how those resonate with you.</p>
+  <h1>Discover your entrepreneurial profile</h1>
+  <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights (<button type="button" class="lt" data-k="secret" aria-expanded="false" aria-controls="ltbox">Secret</button>, <button type="button" class="lt" data-k="model" aria-expanded="false" aria-controls="ltbox">Model</button>, <button type="button" class="lt" data-k="market" aria-expanded="false" aria-controls="ltbox">Market</button>, <button type="button" class="lt" data-k="team" aria-expanded="false" aria-controls="ltbox">Team</button>, and <button type="button" class="lt" data-k="resources" aria-expanded="false" aria-controls="ltbox">Resources</button>), you will see how those resonate with you.</p>
+  <p class="lthint">Tap any Light to see what it means.</p>
+  <div class="ltbox" id="ltbox" role="region" aria-live="polite" hidden></div>
   <div id="app" class="card" aria-live="polite"></div>
-  <section id="more" style="margin-top:44px"></section>
-</main>
+  </main>
 
 <footer class="sh-foot"><div class="sh-in"><div class="sh-fmain"><div><a class="sh-brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#315548" stroke-width="1.55"><circle cx="24" cy="24" r="12"/><path d="M24 3v9M44 17l-9 3M36.4 41l-5.5-7.5M11.6 41l5.5-7.5M4 17l9 3"/></g><g fill="#ac8849"><circle cx="24" cy="3" r="2.5"/><circle cx="44" cy="17" r="2.5"/><circle cx="36.4" cy="41" r="2.5"/><circle cx="11.6" cy="41" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="24" cy="24" r="5"/></g></svg><span>5Lights<small>VENTURES</small></span></a><p>Illuminating entrepreneurial potential.</p></div><div class="sh-flinks"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#community">Community</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="quiz.html">Founder quiz</a><a href="profile.html">My profile</a><a href="about.html">About us</a><a href="mailto:stories@5lightsventures.com">Contact</a><a href="privacy.html">Privacy and terms</a></div></div><div class="sh-fbot"><p>© 2026 5Lights Ventures</p><p><a href="mailto:stories@5lightsventures.com">stories@5lightsventures.com</a></p></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -186,14 +197,14 @@ const LIGHTS = {
 
 const ORDER = ['secret','model','market','team','resources'];
 const ART = {
- sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="230" r="120" fill="#F6E3A8" opacity=".18"/><circle cx="600" cy="230" r="70" fill="#F6E3A8"/><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="112" r="104" fill="#FFDD6E" opacity=".16"/><circle cx="600" cy="112" r="82" fill="#FFDD6E" opacity=".28"/><circle cx="600" cy="112" r="60" fill="#FFDD6E"/><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
  chess:'<rect width="780" height="300" fill="#153D35"/><g opacity=".25" fill="#E4E9E2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#C3CEC6"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#C3CEC6" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
- fork:'<rect width="780" height="300" fill="#153D35"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E7CB8C" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#153D35" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#E4E9E2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#E4E9E2"/><text x="610" y="90" font-family="Source Serif 4,Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
+ fork:'<rect width="780" height="300" fill="#153D35"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E7CB8C" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#153D35" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#E4E9E2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#E4E9E2"/><text x="610" y="90" font-family="Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
  pitch:'<rect width="780" height="300" fill="#153D35"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#F6F2E6"/><rect x="230" y="190" width="40" height="30" fill="#C3CEC6"/><rect x="290" y="160" width="40" height="60" fill="#C3CEC6"/><rect x="350" y="120" width="40" height="100" fill="#B38B49"/><rect x="410" y="80" width="40" height="140" fill="#E7CB8C"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#153D35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#153D35"/><rect x="380" y="240" width="20" height="40" fill="#E4E9E2"/><circle cx="640" cy="140" r="18" fill="#E4E9E2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#E4E9E2" stroke-width="10" stroke-linecap="round"/>',
- clock:'<rect width="780" height="300" fill="#153D35"/><circle cx="390" cy="150" r="100" fill="#F6F2E6"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E7CB8C" stroke-width="10"/><g stroke="#153D35" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#153D35" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B38B49" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#153D35"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#E7CB8C">FRIDAY</text>',
+ clock:'<rect width="780" height="300" fill="#153D35"/><circle cx="390" cy="150" r="100" fill="#F6F2E6"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E7CB8C" stroke-width="10"/><g stroke="#153D35" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#153D35" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B38B49" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#153D35"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#E7CB8C">FRIDAY</text>',
  shelf:'<rect width="780" height="300" fill="#153D35"/><rect x="180" y="40" width="420" height="230" rx="6" fill="#1A4A40"/><rect x="180" y="140" width="420" height="10" fill="#E7CB8C"/><rect x="180" y="260" width="420" height="10" fill="#E7CB8C"/><g><rect x="200" y="70" width="26" height="70" fill="#F6E3A8"/><rect x="230" y="60" width="22" height="80" fill="#E4E9E2"/><rect x="256" y="80" width="30" height="60" fill="#B38B49"/><rect x="292" y="66" width="20" height="74" fill="#C3CEC6"/><rect x="330" y="96" width="80" height="44" rx="4" fill="#F6F2E6"/><path d="M340 128 l18-14 l16 8 l26-18" stroke="#153D35" stroke-width="4" fill="none"/><rect x="430" y="70" width="60" height="70" rx="4" fill="#E4E9E2"/><circle cx="450" cy="98" r="9" fill="#153D35"/><circle cx="472" cy="98" r="9" fill="#153D35"/><path d="M440 128 q20-16 40 0" stroke="#153D35" stroke-width="6" fill="none"/></g><g><rect x="210" y="196" width="60" height="64" rx="4" fill="#F6E3A8"/><rect x="220" y="206" width="40" height="6" fill="#7E6230"/><rect x="220" y="218" width="30" height="6" fill="#7E6230"/><rect x="290" y="180" width="24" height="80" fill="#C3CEC6"/><rect x="318" y="170" width="28" height="90" fill="#E7CB8C"/><path d="M400 250 l30-60 l12 6 l-30 60z" fill="#E4E9E2"/><circle cx="520" cy="230" r="28" fill="#B38B49"/><circle cx="520" cy="230" r="10" fill="#1A4A40"/></g>',
- badge:'<rect width="780" height="300" fill="#153D35"/><path d="M370 20 h40 v60 h-40z" fill="#C3CEC6"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#F6F2E6"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E7CB8C"/><rect x="250" y="110" width="280" height="16" fill="#E7CB8C"/><text x="390" y="106" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="22" fill="#1C2B27">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="40" fill="#153D35">the founder who…</text><path d="M300 225 h180" stroke="#C3CEC6" stroke-width="4" stroke-dasharray="6 8"/>',
- night:'<rect width="780" height="300" fill="#102D28"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#102D28"/><g fill="#E4E9E2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0C2420"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#153D35"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#E4E9E2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#F6F2E6"/><text x="560" y="210" font-family="Source Serif 4,Georgia,serif" font-size="34" fill="#E7CB8C">z z z ?</text>'
+ badge:'<rect width="780" height="300" fill="#153D35"/><path d="M370 20 h40 v60 h-40z" fill="#C3CEC6"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#F6F2E6"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E7CB8C"/><rect x="250" y="110" width="280" height="16" fill="#E7CB8C"/><text x="390" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#1C2B27">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#153D35">the founder who…</text><path d="M300 225 h180" stroke="#C3CEC6" stroke-width="4" stroke-dasharray="6 8"/>',
+ night:'<rect width="780" height="300" fill="#102D28"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#102D28"/><g fill="#E4E9E2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0C2420"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#153D35"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#E4E9E2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#F6F2E6"/><text x="560" y="210" font-family="Georgia,serif" font-size="34" fill="#E7CB8C">z z z ?</text>'
 };
 
 
@@ -296,12 +307,13 @@ const Q = [
 const N = Q.length, PER = 5, LET = 'ABCDE', KEY = '5l_aptitude_v3', OLDKEY = '5l_aptitude_v2';
 const ORD = Array.from({length:25},(_,j)=>(j*7)%25); // fixed mixed order; ORD[j] = original question shown at step j
 const app = document.getElementById('app');
-let picks = [], i = 0, order = [];
+const MAX = 2; // answers allowed per question
+let picks = [], i = 0, order = [], sel = []; // picks: one list of 1 or 2 answers per question
 
 function svg(k,label){return '<svg class="art" viewBox="0 0 780 300" role="img" '+(label?'aria-label="'+label+'"':'aria-hidden="true"')+'>'+(ART[k]||ART.sunrise)+'</svg>';}
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 function saveState(){try{localStorage.setItem(KEY,JSON.stringify({picks,i}));}catch(e){}}
-function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks))return s;
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks)){s.picks=s.picks.map(p=>Array.isArray(p)?p:[p]);return s;}
   const o=JSON.parse(localStorage.getItem(OLDKEY)||'null');
   if(o&&Array.isArray(o.picks)&&o.picks.length===N){const p=ORD.map(k=>o.picks[k]);try{localStorage.setItem(KEY,JSON.stringify({picks:p,i:N}));}catch(e){}return {picks:p,i:N};}
  }catch(e){}return null;}
@@ -311,9 +323,9 @@ function top(){window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});}
 
 function start(){
   const s = loadState(), resume = s && s.picks.length>0 && s.picks.length<N, done = s && s.picks.length===N;
-  app.innerHTML = svg('sunrise','A sunrise over a desk, the start of the quiz') +
+  app.innerHTML = svg('sunrise','A bright sun over a desk with coffee, the start of the quiz') +
    '<div class="body start"><p class="q" style="margin-bottom:8px">25 questions · about 9 minutes</p>'+
-   '<p style="margin:0 0 20px;color:var(--slate)">Each question has 5 answers, one for each of the 5 Lights. Choose the answer that sounds most like you, even when several fit. There are no right or wrong answers.</p>'+
+   '<p style="margin:0 0 20px;color:var(--slate)">Each question has 5 answers. Choose 1 or 2 that are closest to what you would really do, not what you think you should do. There are no right or wrong answers, and an honest answer gives you the most useful profile.</p>'+
    (resume?'<button class="btn navy" id="go">Continue from question '+(s.picks.length+1)+'</button> <p style="margin:12px 0 0"><button class="link" id="restart">Start over</button></p>'
     : done?'<button class="btn navy" id="see">See my profile</button> <p style="margin:12px 0 0"><button class="link" id="restart">Take the quiz again</button></p>'
     :'<button class="btn navy" id="go">Start the quiz</button>')+
@@ -326,45 +338,63 @@ function start(){
 
 function ask(){
   const q = Q[ORD[i]], opts = shuffle(q[1]);
-  order = opts;
+  sel = (picks[i]||[]).slice();
   let h = svg(ARTS[(i*3)%ARTS.length]) +
    '<div class="body"><div class="top"><div class="meter" aria-hidden="true"><i style="width:'+(i/N*100).toFixed(1)+'%"></i></div><span class="progress">Question '+(i+1)+' of '+N+'</span></div>'+
-   '<h2 class="q">'+q[0]+'</h2><div class="opts">';
-  opts.forEach((o,k)=>{h+='<button class="opt'+(picks[i]===o[1]?' picked':'')+'" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
-  h += '</div><div class="nav2">'+(i>0?'<button class="link" id="back">← Previous question</button>':'<span></span>')+'<span class="fine" style="margin:0">Your progress is saved as you go.</span></div></div>';
+   '<h2 class="q">'+q[0]+'</h2><p class="hint" id="hint" aria-live="polite"></p><div class="opts">';
+  opts.forEach((o,k)=>{h+='<button class="opt" aria-pressed="false" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
+  h += '</div><div class="nav2">'+(i>0?'<button class="link" id="back">← Previous question</button>':'<span></span>')+'<button class="btn navy" id="next">'+(i<N-1?'Next question':'See my profile')+'</button></div><p class="fine" style="margin:10px 0 0">Your progress is saved as you go.</p></div>';
   app.innerHTML = h;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b));
+  document.getElementById('next').onclick=next;
+  paint();
   const bk=document.getElementById('back'); if(bk) bk.onclick=()=>{ i--; ask(); };
   top();
 }
 function choose(b){
-  picks[i] = b.dataset.l; picks.length = Math.max(picks.length, i+1);
-  app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.remove('picked');});
-  b.classList.add('picked');
-  i++; saveState();
-  setTimeout(()=>{ if(i<N) ask(); else result(); }, 260);
+  const l = b.dataset.l;
+  if(sel.includes(l)) sel = sel.filter(x=>x!==l);
+  else if(sel.length<MAX) sel.push(l);
+  paint();
+}
+function paint(){
+  const full = sel.length>=MAX;
+  app.querySelectorAll('.opt').forEach(x=>{
+    const on = sel.includes(x.dataset.l);
+    x.classList.toggle('picked',on); x.setAttribute('aria-pressed',on);
+    x.classList.toggle('off',full&&!on); x.setAttribute('aria-disabled',full&&!on);
+  });
+  document.getElementById('hint').textContent = full ? '2 chosen. To switch, tap one of them to clear it.' : sel.length ? '1 chosen. Add a second if it fits, or go on.' : 'Choose 1 or 2 answers.';
+  document.getElementById('next').disabled = !sel.length;
+}
+function next(){
+  if(!sel.length) return;
+  picks[i] = sel.slice(); i++; saveState();
+  if(i<N) ask(); else result();
 }
 
 function level(n){ return n>=8?'s':n>=4?'m':'l'; }
 function result(){
-  const c = {}; ORDER.forEach(k=>c[k]=0); picks.forEach(p=>{ if(c[p]!==undefined) c[p]++; });
+  const c = {}; ORDER.forEach(k=>c[k]=0); picks.flat().forEach(p=>{ if(c[p]!==undefined) c[p]++; });
+  // cut-offs were set for 1 answer per question: scale by answers given so choosing 2 each time doesn’t inflate every Light
+  const all = picks.flat().length || 1, sc = n => n*N/all;
   const total = ORDER.reduce((t,k)=>t+c[k],0) || 1;
   // ties: the Light chosen more often in the later questions (original 11-25) ranks higher
-  const late = k => picks.filter((p,j)=>ORD[j]>=10&&p===k).length;
+  const late = k => picks.filter((p,j)=>ORD[j]>=10).flat().filter(p=>p===k).length;
   const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a] || late(b)-late(a));
   const lead = ranked[0], second = ranked[1], dev = ranked.slice(-2).reverse(), L = LIGHTS[lead], L2 = LIGHTS[second];
   const spread = c[lead]-c[ranked[4]];
   let shape;
-  if(c[lead]>=11) shape = '<b>A focused profile.</b> '+L.name+' stands well above your other Lights. That depth is a real asset; the people around you will matter most where you are lightest.';
-  else if(spread<=4) shape = '<b>A balanced profile.</b> Your Lights are close together. You can work across the venture and connect people with different strengths; be deliberate about where you lead.';
-  else if(c[lead]-c[second]<=1) shape = '<b>A dual-lead profile.</b> '+L.name+' and '+L2.name+' are nearly equal. You draw on both, which is an unusual and useful combination.';
+  if(sc(c[lead])>=11 && sc(c[lead]-c[second])>1) shape = '<b>A focused profile.</b> '+L.name+' stands well above your other Lights. That depth is a real asset; the people around you will matter most where you are lightest.';
+  else if(sc(spread)<=4) shape = '<b>A balanced profile.</b> Your Lights are close together. You can work across the venture and connect people with different strengths; be deliberate about where you lead.';
+  else if(sc(c[lead]-c[second])<=1) shape = '<b>A dual-lead profile.</b> '+L.name+' and '+L2.name+' are nearly equal. You draw on both, which is an unusual and useful combination.';
   else shape = '<b>A clear lead with support.</b> You lead with '+L.name+', backed by '+L2.name+'. Together they are your natural edge.';
 
   let h = '<svg class="art" viewBox="0 0 780 220" role="img" aria-label="The 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#153D35"/>' +
      ORDER.map((k,n)=>{const x=110+n*140, r=c[k]/total, big=k===lead; return '<circle cx="'+x+'" cy="100" r="'+(30+r*110).toFixed(0)+'" fill="#F6E3A8" opacity="'+(big?.22:.08)+'"/><circle cx="'+x+'" cy="100" r="'+(10+r*45).toFixed(0)+'" fill="'+(big?'#FFF3CF':'#C3CEC6')+'"/><text x="'+x+'" y="'+(big?178:170)+'" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="'+(big?20:16)+'" fill="'+(big?'#F6E3A8':'#E4E9E2')+'">'+LIGHTS[k].name+'</text>';}).join('') + '</svg>';
 
   h += '<div class="body result"><p class="kicker" style="margin:0">Your 5Lights founder profile · you lead with '+L.name+'</p><h2>'+L.who+' <span style="color:var(--bronze);font-size:.6em">with '+L2.name+' as your second Light</span></h2><p class="tag">'+L.tag+'</p>';
-  h += '<div class="bars">'+ranked.map(k=>'<div class="bar'+(k===lead?' lead':dev.includes(k)?' low':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/total*100)+'"></div></div><small>'+c[k]+' of '+N+'</small></div>').join('')+'</div>';
+  h += '<div class="bars">'+ranked.map(k=>'<div class="bar'+(k===lead?' lead':dev.includes(k)?' low':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/N*100)+'"></div></div><small>'+c[k]+' of '+N+'</small></div>').join('')+'</div><p class="fine" style="margin:8px 0 0">Each number is how many of the '+N+' questions you chose that Light in.</p>';
   h += '<p class="shape">'+shape+'</p>';
 
   h += '<h3>Your natural strengths</h3><div class="cols">'+
@@ -378,14 +408,14 @@ function result(){
     dev.map(k=>'<div class="box2"><h4>'+LIGHTS[k].who+' <span class="lvl s">leads with '+LIGHTS[k].name+'</span></h4><p style="margin:0">A partner who '+MORE[k].partner+'</p></div>').join('')+'</div>';
   h += '<p style="margin:12px 0 0">You, in turn, bring '+MORE[lead].focus+' to a founder who leads with '+LIGHTS[dev[0]].name+' or '+LIGHTS[dev[1]].name+'.</p>';
 
-  h += '<h3>Your entrepreneurial tendencies</h3><ul class="tend">'+ranked.map(k=>{const v=level(c[k]); return '<li><b>'+LIGHTS[k].name+'</b> <span class="lvl'+(v==='s'?' s':'')+'">'+(v==='s'?'Strong':v==='m'?'Moderate':'Emerging')+'</span><br>'+(v==='s'?MORE[k].high:v==='m'?MORE[k].mid:MORE[k].low)+'</li>';}).join('')+'</ul>';
+  h += '<h3>Your entrepreneurial tendencies</h3><ul class="tend">'+ranked.map(k=>{const v=level(sc(c[k])); return '<li><b>'+LIGHTS[k].name+'</b> <span class="lvl'+(v==='s'?' s':'')+'">'+(v==='s'?'Strong':v==='m'?'Moderate':'Emerging')+'</span><br>'+(v==='s'?MORE[k].high:v==='m'?MORE[k].mid:MORE[k].low)+'</li>';}).join('')+'</ul>';
 
   h += '<div class="box2" style="margin-top:26px"><p style="margin:0"><b>Try this:</b> '+L.tip+'</p></div>';
   h += '<div id="savebox"></div><div class="actions"><button class="btn navy" id="cp">Copy my profile</button><button class="btn ghost" id="again">Retake the quiz</button></div>';
   h += '<p class="fine">This profile describes the choices you made in this quiz. It is for your own reflection and development, not an assessment of your venture. It is designed to grow into coaching, networking and VentureScan from 5Lights Ventures.</p></div>';
   app.innerHTML = h;
   setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
-  queue({quizId:'aptitude', topic:'Founder Profile Quiz', title:'The 5Lights Founder Profile Quiz', date:new Date().toISOString().slice(0,10), picks:picks.slice(), counts:c, top:lead});
+  queue({quizId:'aptitude', topic:'Founder Profile Quiz', title:'The 5Lights Founder Profile Quiz', date:new Date().toISOString().slice(0,10), picks:picks.map(p=>p.join('+')), counts:c, top:lead});
   renderSave();
   document.getElementById('again').onclick=()=>{ clearState(); picks=[]; i=0; ask(); };
   document.getElementById('cp').onclick=()=>{
@@ -400,60 +430,6 @@ function result(){
   top();
 }
 
-const QUIZZES = [
- {id:'founder-type', topic:'Founder style', date:'December 14, 2026', title:'What kind of founder are you?',
-  intro:'Every venture needs all 5 Lights, but every founder, leader and creator reaches for one first. Answer 5 quick questions to find yours.',
-  questions:[
- {art:'sunrise', q:'It’s 6 a.m. and you have one quiet hour before the day starts. You spend it…', a:[
-  ['Sketching an idea no one else sees yet','secret'],
-  ['Reworking the numbers behind your pricing','model'],
-  ['Reading what customers said about you this week','market'],
-  ['Having coffee with someone on your team','team'],
-  ['Lining up the investor, supplier or partner you need next','resources']],
-  note:'Where your free time goes is where your instincts live.'},
- {art:'chess', q:'A big, well-funded competitor enters your market. Your first move?', a:[
-  ['Double down on the insight they don’t understand','secret'],
-  ['Find where their cost structure can’t follow you','model'],
-  ['Lock in your best customers and channel partners','market'],
-  ['Rally the team around why you will win','team'],
-  ['Secure the runway to outlast them','resources']],
-  note:'Every answer here is a real strategy. The question is which one you trust first.'},
- {art:'fork', q:'You must make a major decision with only half the facts. You lean on…', a:[
-  ['Your gut and the insight that started it all','secret'],
-  ['A quick model of the best and worst cases','model'],
-  ['What customers are telling you right now','market'],
-  ['The people closest to the work','team'],
-  ['Advisors and experts in your network','resources']],
-  note:'Under pressure, most leaders go back to the source they trust most.'},
- {art:'clock', q:'Something important breaks at 5 p.m. on a Friday. You…', a:[
-  ['Wonder whether it reveals a bigger opportunity','secret'],
-  ['Fix the process so it never happens again','model'],
-  ['Personally call the customers it affected','market'],
-  ['Trust your team to handle it and back them fully','team'],
-  ['Find whatever people and tools it takes tonight','resources']],
-  note:'How you handle a crisis says a lot about what you build around you.'},
- {art:'night', q:'What keeps you up at night?', a:[
-  ['Someone else seeing what I see','secret'],
-  ['Whether this can scale and stay profitable','model'],
-  ['Getting the timing wrong, too early or too late','market'],
-  ['Losing a key person','team'],
-  ['Running out of runway','resources']],
-  note:'Last one. Your worries point to what you protect.'}
- ]},
- {id:'sample-decisions', topic:'Decision making', date:'December 14, 2026', title:'Quick check: how do you decide?',
-  intro:'A one-question check-in on how you make decisions under pressure.',
-  questions:[
- {art:'fork', q:'You have 24 hours to make a decision that will shape the next year. What do you do first?', a:[
-  ['Write down what I believe that others don’t','secret'],
-  ['Model the upside, downside and cost of waiting','model'],
-  ['Ask 3 customers what they would want','market'],
-  ['Get the people who will execute it in a room','team'],
-  ['Call the one advisor who has faced this before','resources']],
-  note:'Your first move under pressure shows which light you trust most.'}
- ]}
-];
-
-// ===== Website only: save results to the founder's private profile =====
 const savedIds = {};
 function queue(r){
   try{ const q=JSON.parse(localStorage.getItem('5l_queue')||'[]').filter(x=>x.quizId!==r.quizId); q.push(r); localStorage.setItem('5l_queue',JSON.stringify(q)); }catch(e){}
@@ -492,49 +468,20 @@ function renderSave(){
   else setTimeout(waitAccounts,50);
 })();
 // ===== Website only: weekly quizzes listed under the main quiz =====
-function renderMore(){
-  const el=document.getElementById('more'); if(!el) return;
-  el.innerHTML='<h2 class="serif" style="font-weight:400;color:var(--navy);font-size:28px;margin:0 0 12px">Weekly quizzes</h2><ul class="qlist">'+
-    QUIZZES.map(q=>'<li><a href="#'+q.id+'">'+q.title+'</a> <span>'+q.topic+' · '+q.date+'</span></li>').join('')+'</ul>'+
-    '<p class="fine">A new short quiz every week. <a href="#">Back to the Founder Profile Quiz</a></p>';
+start();
+// Tap a Light in the intro to see what it means (wording from the 5Lights framework)
+{
+const LD = {"secret": ["The Secret", "The important problem, the insight others missed and the advantage your solution creates.", "What do you see that others do not?"], "model": ["The Model", "The way your venture creates and delivers value, earns revenue and grows on a sustainable economic foundation.", "How will the venture work economically?"], "market": ["The Market", "The customers you serve, how you reach them, the timing of your opportunity and the way you win their business.", "Who needs your solution, and how will you reach them?"], "team": ["The Team", "The right people, leadership, structure and culture to translate the opportunity into consistent execution.", "Who can help turn the vision into reality?"], "resources": ["The Resources", "The technology, facilities, relationships, expertise and capital needed to put the venture into motion.", "What capabilities will make execution possible?"]};
+const box = document.getElementById('ltbox'); let open = null;
+document.querySelectorAll('.lt').forEach(b=>b.onclick=()=>{
+  const k = b.dataset.k;
+  document.querySelectorAll('.lt').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open===k){ box.hidden = true; open = null; return; }
+  const d = LD[k]; open = k; b.setAttribute('aria-expanded','true');
+  box.innerHTML = '<h3>'+d[0]+'</h3><p>'+d[1]+'</p><p class="lq">'+d[2]+'</p>'; box.hidden = false;
+});
 }
-function weekly(q){
-  let wi=0, wp=[]; const WN=q.questions.length;
-  const ask2=()=>{
-    const Qw=q.questions[wi], opts=shuffle(Qw.a);
-    let h=svg(Qw.art)+'<div class="body"><div class="top"><div class="meter" aria-hidden="true"><i style="width:'+(wi/WN*100).toFixed(1)+'%"></i></div><span class="progress">'+(WN===1?'One question':'Question '+(wi+1)+' of '+WN)+'</span></div>'+
-      '<p class="part">Weekly quiz · '+q.topic+'</p><h2 class="q">'+Qw.q+'</h2><div class="opts">'+
-      opts.map((o,k)=>'<button class="opt" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>').join('')+
-      '</div><div class="reveal" id="rev"></div><button class="btn navy" id="nx" style="display:none;margin-top:16px">'+(wi<WN-1?'Next question':'See my result')+'</button></div>';
-    app.innerHTML=h;
-    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      wp.push(b.dataset.l); app.querySelectorAll('.opt').forEach(x=>x.disabled=true); b.classList.add('picked');
-      const rv=document.getElementById('rev'); rv.innerHTML='<b>That’s a '+LIGHTS[b.dataset.l].name+' answer.</b> '+(Qw.note||''); rv.classList.add('show');
-      const nx=document.getElementById('nx'); nx.style.display='inline-block'; nx.focus({preventScroll:true});
-      nx.onclick=()=>{ wi++; if(wi<WN) ask2(); else res2(); };
-    });
-    top();
-  };
-  const res2=()=>{
-    const c={}; ORDER.forEach(k=>c[k]=0); wp.forEach(p=>c[p]++);
-    const lead=ORDER.slice().sort((a,b)=>c[b]-c[a]||wp.lastIndexOf(b)-wp.lastIndexOf(a))[0], L=LIGHTS[lead];
-    let h='<div class="body result"><p class="kicker" style="margin:0">'+(WN===1?'Your answer leans toward ':'You lead with ')+L.name+' · '+q.topic+'</p><h2>'+L.who+'</h2><p class="tag">'+L.tag+'</p>';
-    if(WN>1) h+='<div class="bars">'+ORDER.map(k=>'<div class="bar'+(k===lead?' lead':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/WN*100)+'"></div></div><small>'+c[k]+' of '+WN+'</small></div>').join('')+'</div>';
-    h+='<div class="cols" style="margin-top:14px"><div class="box2"><h4>Your strengths</h4><ul>'+L.strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div class="box2"><h4>Watch out for</h4><p style="margin:0">'+L.blind+'</p></div></div>'+
-      '<div class="actions"><button class="btn ghost" id="again2">Retake this quiz</button><a class="btn navy" href="#">Take the full Founder Profile Quiz</a></div>'+
-      '<p class="fine">This quiz is for reflection, not a formal assessment. The 25-question Founder Profile Quiz gives you a full profile.</p></div>';
-    app.innerHTML=h;
-    setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
-    document.getElementById('again2').onclick=()=>{ wi=0; wp=[]; ask2(); };
-    top();
-  };
-  app.innerHTML=svg(q.questions[0].art)+'<div class="body start"><p class="part">Weekly quiz · '+q.topic+' · '+q.date+'</p><p class="q" style="margin-bottom:8px">'+q.title+'</p><p style="margin:0 0 20px;color:var(--slate)">'+q.intro+'</p><button class="btn navy" id="go2">Start the quiz</button></div>';
-  document.getElementById('go2').onclick=ask2;
-}
-function route(){ const q=QUIZZES.find(x=>x.id===location.hash.slice(1)); if(q) weekly(q); else start(); }
-window.addEventListener('hashchange',()=>{ route(); window.scrollTo({top:0,behavior:'smooth'}); });
-renderMore();
-route();
+
 }
 </script>
 <script type="module" src="account.js"></script>

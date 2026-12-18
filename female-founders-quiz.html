@@ -41,6 +41,12 @@ h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;f
 .opt.picked{border-color:var(--navy);background:#EEF1EA}
 .opt.picked .let{background:var(--navy);color:#fff}
 .opt.off{opacity:.5;cursor:default}.opt.off:hover{border-color:var(--line);background:#fff}
+.lt{font:inherit;font-weight:700;color:var(--navy);background:#FFF3CF;border:0;border-bottom:2px solid #B38B49;border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer}
+.lt:hover,.lt[aria-expanded="true"]{background:#FFDD6E}
+.lt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.lthint{margin:-6px 0 12px;font-size:15px;color:var(--slate)}
+.ltbox{margin:0 0 22px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}
+.ltbox h3{margin:0 0 6px;font-size:22px;color:var(--navy)}.ltbox p{margin:0 0 8px}.ltbox .lq{font-weight:700;color:var(--navy);margin:0}
 .hint{margin:-8px 0 14px;font-size:16px;font-weight:600;color:var(--slate)}
 .btn:disabled{opacity:.4;cursor:default}
 .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
@@ -122,8 +128,10 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
 
 <main>
   <p class="kicker">The 5Lights Female Founders Quiz</p>
-  <h1>Understanding you as a founder</h1>
-  <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights, you will see how those resonate with you.</p>
+  <h1>Discover your entrepreneurial profile</h1>
+  <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights (<button type="button" class="lt" data-k="secret" aria-expanded="false" aria-controls="ltbox">Secret</button>, <button type="button" class="lt" data-k="model" aria-expanded="false" aria-controls="ltbox">Model</button>, <button type="button" class="lt" data-k="market" aria-expanded="false" aria-controls="ltbox">Market</button>, <button type="button" class="lt" data-k="team" aria-expanded="false" aria-controls="ltbox">Team</button>, and <button type="button" class="lt" data-k="resources" aria-expanded="false" aria-controls="ltbox">Resources</button>), you will see how those resonate with you.</p>
+  <p class="lthint">Tap any Light to see what it means.</p>
+  <div class="ltbox" id="ltbox" role="region" aria-live="polite" hidden></div>
   <div id="app" class="card" aria-live="polite"></div>
 </main>
 
@@ -422,6 +430,19 @@ function result(){
 }
 
 start();
+// Tap a Light in the intro to see what it means (wording from the 5Lights framework)
+{
+const LD = {"secret": ["The Secret", "The important problem, the insight others missed and the advantage your solution creates.", "What do you see that others do not?"], "model": ["The Model", "The way your venture creates and delivers value, earns revenue and grows on a sustainable economic foundation.", "How will the venture work economically?"], "market": ["The Market", "The customers you serve, how you reach them, the timing of your opportunity and the way you win their business.", "Who needs your solution, and how will you reach them?"], "team": ["The Team", "The right people, leadership, structure and culture to translate the opportunity into consistent execution.", "Who can help turn the vision into reality?"], "resources": ["The Resources", "The technology, facilities, relationships, expertise and capital needed to put the venture into motion.", "What capabilities will make execution possible?"]};
+const box = document.getElementById('ltbox'); let open = null;
+document.querySelectorAll('.lt').forEach(b=>b.onclick=()=>{
+  const k = b.dataset.k;
+  document.querySelectorAll('.lt').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open===k){ box.hidden = true; open = null; return; }
+  const d = LD[k]; open = k; b.setAttribute('aria-expanded','true');
+  box.innerHTML = '<h3>'+d[0]+'</h3><p>'+d[1]+'</p><p class="lq">'+d[2]+'</p>'; box.hidden = false;
+});
+}
+
 }
 </script>
 </body>
