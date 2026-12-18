@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Female Founders Quiz · 5Lights Ventures</title>
+<meta name="claude:search" content="The 5Lights Female Founders Quiz: 25 multiple-choice questions for female founders under the heading Understanding you as a founder. She can choose 1 or 2 answers per question, most of them tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end she gets a personal profile with a chart of her Lights, strengths, common hold-backs to watch, bold next moves and the cofounders who would complement her. Green and gold quiz cards with illustrations.">
+<meta name="description" content="25 questions that show your strengths and tendencies as a founder, and how each of the 5 Lights resonates with you.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#153D35">
+<link rel="canonical" href="https://5lightsventures.com/female-founders-quiz-standalone.html">
+<meta property="og:site_name" content="5Lights Ventures"><meta property="og:type" content="website">
+<meta property="og:title" content="The 5Lights Female Founders Quiz"><meta property="og:description" content="25 questions that show your strengths and tendencies as a founder, and how each of the 5 Lights resonates with you.">
+<meta property="og:url" content="https://5lightsventures.com/female-founders-quiz-standalone.html"><meta property="og:image" content="https://5lightsventures.com/og-female-founders-quiz.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The 5Lights Female Founders Quiz"><meta name="twitter:description" content="25 questions that show your strengths and tendencies as a founder, and how each of the 5 Lights resonates with you."><meta name="twitter:image" content="https://5lightsventures.com/og-female-founders-quiz.png">
+<style>
+:root{color-scheme:light;--navy:#153D35;--ink:#1C2B27;--gold:#E7CB8C;--glow:#F6E3A8;--bronze:#7E6230;--sand:#F6F2E6;--mist:#E4E9E2;--slate:#55665F;--line:#E6DCC4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#FAF8F2;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--bronze)}
+.serif{font-family:Georgia,'Times New Roman',serif}
+main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+.kicker{margin:0 0 8px;color:var(--bronze);font-weight:700;font-size:15px}
+h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--navy)}
+.lede{margin:0 0 26px;font-size:19px;color:var(--slate)}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(21,61,53,.08)}
+.art{background:var(--navy);display:block;width:100%;height:auto}
+.body{padding:26px 28px 30px}
+.top{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.meter{flex:1;height:10px;background:#ECEEE6;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#B38B49,var(--glow));transition:width .4s}
+.progress{font-size:14px;font-weight:700;color:var(--bronze);white-space:nowrap}
+.q{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:29px;line-height:1.2;color:var(--navy)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;min-height:44px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#B38B49;background:var(--sand)}
+.opt:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.opt .let{flex:0 0 32px;height:32px;border-radius:50%;background:var(--mist);color:var(--navy);font-weight:700;display:grid;place-items:center}
+.opt.picked{border-color:var(--navy);background:#EEF1EA}
+.opt.picked .let{background:var(--navy);color:#fff}
+.opt.off{opacity:.5;cursor:default}.opt.off:hover{border-color:var(--line);background:#fff}
+.lt{font:inherit;font-weight:700;color:var(--navy);background:#FFF3CF;border:0;border-bottom:2px solid #B38B49;border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer}
+.lt:hover,.lt[aria-expanded="true"]{background:#FFDD6E}
+.lt:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.lthint{margin:-6px 0 12px;font-size:15px;color:var(--slate)}
+.ltbox{margin:0 0 22px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}
+.ltbox h3{margin:0 0 6px;font-size:22px;color:var(--navy)}.ltbox p{margin:0 0 8px}.ltbox .lq{font-weight:700;color:var(--navy);margin:0}
+.hint{margin:-8px 0 14px;font-size:16px;font-weight:600;color:var(--slate)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+.link{background:none;border:0;font:inherit;font-size:15px;color:var(--slate);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.btn{display:inline-block;font:inherit;font-weight:700;padding:13px 24px;min-height:44px;border-radius:8px;cursor:pointer;text-decoration:none;border:0}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:11px 22px}
+.start{text-align:center}
+.start .btn{font-size:19px;padding:15px 34px}
+.start .btn.navy{background:#FFDD6E;color:var(--ink)}.start .btn.navy:hover{background:#F7CF4F}
+.fine{font-size:14px;color:var(--slate);margin-top:20px}
+.result h2{margin:4px 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:42px;line-height:1.1;color:var(--navy)}
+.result h3{margin:30px 0 10px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;color:var(--navy)}
+.tag{font-size:19px;color:var(--slate);margin:0 0 14px}
+.bars{display:grid;gap:9px;margin:14px 0 8px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.bar small{color:var(--slate);font-weight:600}
+.track{height:12px;border-radius:6px;background:#ECEEE6;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:#C3CEC6;transition:width .9s ease}
+.bar.lead .fill{background:linear-gradient(90deg,#B38B49,var(--glow))}
+.bar.low .fill{background:#9DA99E}
+.shape{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin:18px 0 0}
+.shape b{color:var(--glow)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box2{background:var(--sand);border-radius:10px;padding:16px 18px}
+.box2 h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.box2 p{margin:0 0 8px}
+.box2 ul{margin:0;padding-left:18px}
+.lvl{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--mist);color:var(--navy);margin-left:6px;vertical-align:2px}
+.lvl.s{background:var(--gold);color:var(--ink)}
+.tend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tend li{padding:12px 16px;border:1px solid var(--line);border-radius:10px}
+.tend b{color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+@media (max-width:600px){h1{font-size:36px}.q{font-size:24px}.body{padding:22px 18px 24px}.result h2{font-size:34px}.bar{grid-template-columns:80px minmax(0,1fr) 72px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sb{max-width:860px;margin:0 auto;padding:18px 20px 0}.sb a{display:inline-flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:24px;line-height:1;color:#153D35;text-decoration:none}.sb small{display:block;margin-top:5px;font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A6A33}
+.sf{max-width:860px;margin:30px auto 40px;padding:0 20px;text-align:center;font-size:15px;color:#5A6B63}.sf a{color:#153D35;font-weight:700}
+</style>
+<style>
+.sh,.sh *,.sh-foot,.sh-foot *{box-sizing:border-box}
+header.sh{background:#FAF8F2;color:#153D35;border-bottom:1px solid #DEDFD5;position:relative;z-index:10;font-family:Arial,Helvetica,sans-serif}
+.sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-bar{display:flex;align-items:center;justify-content:space-between;min-height:86px;gap:24px}
+.sh a{color:#153D35;text-decoration:none}
+.sh-brand{display:flex;align-items:center;gap:11px;flex:none;color:#153D35;text-decoration:none}
+.sh-brand svg{width:44px;height:44px}
+.sh-brand span{font-family:Georgia,'Times New Roman',serif;font-size:31px;letter-spacing:-1.8px;line-height:1;font-weight:bold;color:#153D35}
+.sh-brand small{display:block;font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:4.2px;margin-top:6px}
+header.sh nav.sh-nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600;max-width:none;margin:0;padding:0;flex-wrap:nowrap}
+.sh-nav a{white-space:nowrap}.sh-nav a:hover{color:#94703a}.sh-nav a[aria-current]{color:#94703a}
+.sh .sh-prof{color:#60716A;font-size:12px}
+.sh .sh-btn{display:inline-flex;align-items:center;background:#153D35;border:1px solid #153D35;color:#FFFEFA;padding:9px 15px;min-height:40px;font-size:12px;font-weight:700}
+.sh .sh-btn.sh-ghost{background:transparent;color:#153D35;border-color:#9DA99E}
+.sh-mob{display:none}
+.sh-mob summary{list-style:none;cursor:pointer;font-weight:700;font-size:13px;border:1px solid #DEDFD5;padding:9px 13px}
+.sh-mob summary::-webkit-details-marker{display:none}
+.sh-mob div{position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#FFFEFA;border:1px solid #DEDFD5;box-shadow:0 8px 20px #122c2520;padding:12px;display:grid;gap:4px}
+.sh-mob a{padding:9px;font-size:14px}
+.sh-hero{background:#153D35;color:#fff}
+footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.sh-foot div{max-width:none;margin:0;padding:0}
+.sh-foot .sh-in{max-width:1320px;margin:0 auto;padding:0 52px}
+.sh-foot a{color:#153D35;text-decoration:none}
+.sh-foot .sh-fmain{display:flex;justify-content:space-between;gap:32px;align-items:start;padding-bottom:29px}
+.sh-foot .sh-fmain p{font-size:12px;margin:12px 0 0;color:#60716A}
+.sh-foot .sh-flinks{display:flex;flex-wrap:wrap;gap:10px 24px;max-width:560px}
+.sh-foot .sh-fbot{padding-top:15px;border-top:1px solid #CED5CA;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:#647268}
+.sh-foot .sh-fbot p{margin:0}.sh-foot .sh-fbot a{color:inherit}
+@media(max-width:1250px){header.sh nav.sh-nav{gap:13px;font-size:12px}.sh .sh-btn{padding:9px 11px}}
+@media(max-width:1100px){.sh-in{padding:0 28px}.sh-foot .sh-in{padding:0 28px}header.sh nav.sh-nav{display:none}.sh-mob{display:block;position:relative}.sh-bar{min-height:72px}}
+@media(max-width:700px){.sh-foot .sh-fmain{flex-direction:column}}
+@media(max-width:500px){.sh-in,.sh-foot .sh-in{padding:0 19px}.sh-brand span{font-size:28px}.sh-brand svg{width:38px;height:38px}.sh-foot .sh-fbot{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="sb"><a href="https://5lightsventures.com/" class="sbl"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><g fill="#ac8849"><circle cx="24" cy="24" r="23" opacity=".22"/><circle cx="24" cy="24" r="19" opacity=".34"/><circle cx="24" cy="24" r="15" opacity=".52"/><circle cx="24" cy="24" r="11" opacity=".80"/></g><circle cx="24" cy="24" r="7.5" fill="#F2C94C"/></svg><span>5Lights<small>Ventures</small></span></a></div>
+
+
+<main>
+  <p class="kicker">The 5Lights Female Founders Quiz</p>
+  <h1>Discover your entrepreneurial profile</h1>
+  <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights (<button type="button" class="lt" data-k="secret" aria-expanded="false" aria-controls="ltbox">Secret</button>, <button type="button" class="lt" data-k="model" aria-expanded="false" aria-controls="ltbox">Model</button>, <button type="button" class="lt" data-k="market" aria-expanded="false" aria-controls="ltbox">Market</button>, <button type="button" class="lt" data-k="team" aria-expanded="false" aria-controls="ltbox">Team</button>, and <button type="button" class="lt" data-k="resources" aria-expanded="false" aria-controls="ltbox">Resources</button>), you will see how those resonate with you.</p>
+  <p class="lthint">Tap any Light to see what it means.</p>
+  <div class="ltbox" id="ltbox" role="region" aria-live="polite" hidden></div>
+  <div id="app" class="card" aria-live="polite"></div>
+</main>
+
+
+<p class="sf">A free tool from <a href="https://5lightsventures.com/">5Lights Ventures</a> · Illuminating entrepreneurial potential.</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const LIGHTS = {
+  secret:   {name:'Secret',    who:'The Visionary', tag:'You see what others miss, and you trust it before anyone else does.',
+    strengths:['Spotting the insight hidden in plain sight','Conviction when the room has doubts','Turning a hunch into a mission'],
+    blind:'An idea is not yet a business. Pair your insight with a partner who obsesses over the model and the numbers.',
+    tip:'Write your secret in one sentence. If a stranger can repeat it back, you are ready to build on it.',
+    grow:'Sharpen your insight: write down what you know about your market that most people don’t, and test it with 5 conversations.'},
+  model:    {name:'Model',     who:'The Architect', tag:'You design the engine: how value is created, delivered and paid for, and how it scales.',
+    strengths:['Making the economics work','Designing systems that run without you','Finding the lever others overlook'],
+    blind:'A perfect model can wait too long for perfect data. Get in front of customers early and let them break it.',
+    tip:'Ask who benefits most from your product, and whether they could be the one who pays.',
+    grow:'Strengthen your model: map who pays, who benefits and what each sale costs you, then find the one number that would change everything.'},
+  market:   {name:'Market',    who:'The Rainmaker', tag:'You know who the customer is, how to reach them and when the moment is right.',
+    strengths:['Reading customers and timing','Building channels and partnerships','Telling a story people want to buy'],
+    blind:'Demand can outrun delivery. Make sure operations and the team can keep the promises you make.',
+    tip:'Map the one channel that could bring you customers by the thousands, not one at a time.',
+    grow:'Strengthen your market light: talk to 10 target customers this month and learn exactly how they buy today.'},
+  team:     {name:'Team',      who:'The Captain',   tag:'You build the people who build the company, and they would follow you anywhere.',
+    strengths:['Recruiting and keeping great people','Creating a culture that executes','Earning trust through hard times'],
+    blind:'Protecting harmony can delay hard calls. Great teams also need clear decisions and accountability.',
+    tip:'Name the one hire who would change your next 12 months, and start that conversation this week.',
+    grow:'Strengthen your team light: identify the role you most need filled and the person who could fill it, then start the conversation.'},
+  resources:{name:'Resources', who:'The Builder',   tag:'You make something out of nothing: capital, sponsors, referral partners and strategic allies appear when you need them.',
+    strengths:['Resourcefulness under pressure','Securing and stretching resources','Winning sponsors, referral partners and strategic allies'],
+    blind:'Having what you need is not the same as knowing where to aim it. Keep the vision and the customer at the center.',
+    tip:'List your 5 most valuable relationships and the one ask that would help each of them, and you, the most.',
+    grow:'Strengthen your resources: list what you need in the next 6 months (people, tools, capital, sponsors, referral partners, strategic allies) and who could help you get each one.'}
+};
+
+const ORDER = ['secret','model','market','team','resources'];
+const ART = {
+ sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="112" r="104" fill="#FFDD6E" opacity="0.09"/><circle cx="600" cy="112" r="90" fill="#FFDD6E" opacity="0.15"/><circle cx="600" cy="112" r="76" fill="#FFDD6E" opacity="0.24"/><circle cx="600" cy="112" r="62" fill="#FFDD6E" opacity="0.4"/><circle cx="600" cy="112" r="48" fill="#FFDD6E" opacity="1"/><text x="600" y="120" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#153D35">5Lights</text><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ chess:'<rect width="780" height="300" fill="#153D35"/><g opacity=".25" fill="#E4E9E2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#C3CEC6"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#C3CEC6" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
+ fork:'<rect width="780" height="300" fill="#153D35"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E7CB8C" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#153D35" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#E4E9E2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#E4E9E2"/><text x="610" y="90" font-family="Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
+ pitch:'<rect width="780" height="300" fill="#153D35"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#F6F2E6"/><rect x="230" y="190" width="40" height="30" fill="#C3CEC6"/><rect x="290" y="160" width="40" height="60" fill="#C3CEC6"/><rect x="350" y="120" width="40" height="100" fill="#B38B49"/><rect x="410" y="80" width="40" height="140" fill="#E7CB8C"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#153D35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#153D35"/><rect x="380" y="240" width="20" height="40" fill="#E4E9E2"/><circle cx="640" cy="140" r="18" fill="#E4E9E2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#E4E9E2" stroke-width="10" stroke-linecap="round"/>',
+ clock:'<rect width="780" height="300" fill="#153D35"/><circle cx="390" cy="150" r="100" fill="#F6F2E6"/><circle cx="390" cy="150" r="100" fill="none" stroke="#E7CB8C" stroke-width="10"/><g stroke="#153D35" stroke-width="4" stroke-linecap="round"><path d="M390 62 v14 M390 224 v14 M302 150 h14 M464 150 h14"/></g><path d="M390 150 V92" stroke="#153D35" stroke-width="7" stroke-linecap="round"/><path d="M390 150 L428 200" stroke="#B38B49" stroke-width="9" stroke-linecap="round"/><circle cx="390" cy="150" r="8" fill="#153D35"/><g fill="#F6E3A8"><path d="M560 70 l10 28 l28 10 l-28 10 l-10 28 l-10-28 l-28-10 l28-10z"/><path d="M210 190 l7 18 l18 7 l-18 7 l-7 18 l-7-18 l-18-7 l18-7z"/></g><text x="390" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#E7CB8C">FRIDAY</text>',
+ shelf:'<rect width="780" height="300" fill="#153D35"/><rect x="180" y="40" width="420" height="230" rx="6" fill="#1A4A40"/><rect x="180" y="140" width="420" height="10" fill="#E7CB8C"/><rect x="180" y="260" width="420" height="10" fill="#E7CB8C"/><g><rect x="200" y="70" width="26" height="70" fill="#F6E3A8"/><rect x="230" y="60" width="22" height="80" fill="#E4E9E2"/><rect x="256" y="80" width="30" height="60" fill="#B38B49"/><rect x="292" y="66" width="20" height="74" fill="#C3CEC6"/><rect x="330" y="96" width="80" height="44" rx="4" fill="#F6F2E6"/><path d="M340 128 l18-14 l16 8 l26-18" stroke="#153D35" stroke-width="4" fill="none"/><rect x="430" y="70" width="60" height="70" rx="4" fill="#E4E9E2"/><circle cx="450" cy="98" r="9" fill="#153D35"/><circle cx="472" cy="98" r="9" fill="#153D35"/><path d="M440 128 q20-16 40 0" stroke="#153D35" stroke-width="6" fill="none"/></g><g><rect x="210" y="196" width="60" height="64" rx="4" fill="#F6E3A8"/><rect x="220" y="206" width="40" height="6" fill="#7E6230"/><rect x="220" y="218" width="30" height="6" fill="#7E6230"/><rect x="290" y="180" width="24" height="80" fill="#C3CEC6"/><rect x="318" y="170" width="28" height="90" fill="#E7CB8C"/><path d="M400 250 l30-60 l12 6 l-30 60z" fill="#E4E9E2"/><circle cx="520" cy="230" r="28" fill="#B38B49"/><circle cx="520" cy="230" r="10" fill="#1A4A40"/></g>',
+ badge:'<rect width="780" height="300" fill="#153D35"/><path d="M370 20 h40 v60 h-40z" fill="#C3CEC6"/><rect x="250" y="70" width="280" height="190" rx="16" fill="#F6F2E6"/><rect x="250" y="70" width="280" height="56" rx="16" fill="#E7CB8C"/><rect x="250" y="110" width="280" height="16" fill="#E7CB8C"/><text x="390" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#1C2B27">HELLO, I AM</text><text x="390" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#153D35">the founder who…</text><path d="M300 225 h180" stroke="#C3CEC6" stroke-width="4" stroke-dasharray="6 8"/>',
+ night:'<rect width="780" height="300" fill="#102D28"/><circle cx="560" cy="90" r="50" fill="#F6E3A8"/><circle cx="582" cy="76" r="46" fill="#102D28"/><g fill="#E4E9E2"><circle cx="150" cy="60" r="3"/><circle cx="260" cy="110" r="2"/><circle cx="420" cy="50" r="3"/><circle cx="680" cy="170" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="350" cy="30" r="2"/></g><rect y="230" width="780" height="70" fill="#0C2420"/><rect x="250" y="150" width="280" height="80" rx="10" fill="#153D35"/><rect x="270" y="130" width="240" height="40" rx="18" fill="#E4E9E2"/><rect x="320" y="120" width="70" height="30" rx="12" fill="#F6F2E6"/><text x="560" y="210" font-family="Georgia,serif" font-size="34" fill="#E7CB8C">z z z ?</text>'
+};
+
+
+// Extra profile text for each Light
+const MORE = {
+  secret:   {focus:'innovation, discovery and finding the opportunity others miss',
+    partner:'brings original insight: they question assumptions, spot unmet problems and keep the venture distinctive.',
+    high:'You look for the overlooked problem and trust insights that others dismiss.',
+    mid:'You value fresh thinking, but you don’t always lead with it.',
+    low:'You tend to build on proven ideas rather than hunt for new ones.'},
+  model:    {focus:'business models, economics, strategy and scale',
+    partner:'brings commercial design: pricing, unit economics, strategy and a plan that scales.',
+    high:'You think in systems and numbers, and you want to know how the venture pays and grows.',
+    mid:'You check the economics when it matters, without letting them lead every choice.',
+    low:'You tend to start with the idea or the people and work out the numbers later.'},
+  market:   {focus:'customers, marketing, sales and distribution',
+    partner:'brings the customer: they know who buys, why, and how to reach them at scale.',
+    high:'You start with the customer and you are energized by selling and getting traction.',
+    mid:'You listen to customers, though you don’t always put selling first.',
+    low:'You tend to focus on building the thing before you focus on who will buy it.'},
+  team:     {focus:'leadership, talent, organization and culture',
+    partner:'brings people leadership: they recruit, develop and keep a team that executes.',
+    high:'You lead through people, and you measure success by how well others grow and perform.',
+    mid:'You care about people and culture while keeping an eye on the work itself.',
+    low:'You tend to rely on your own effort more than on building others around you.'},
+  resources:{focus:'capital, expertise, sponsors, referral partners and strategic allies',
+    partner:'brings resources: capital, expertise and the sponsors, referral partners and strategic allies who open doors.',
+    high:'You make things happen by finding the money, tools, sponsors, referral partners and strategic allies a venture needs.',
+    mid:'You can mobilize resources when needed, though it isn’t always your first move.',
+    low:'You tend to work with what you have rather than go out and secure more.'}
+};
+
+const ARTS = ['sunrise','chess','fork','pitch','clock','shelf','badge','night'];
+
+// 25 questions. Each answer: [text, light]. Order is shuffled on screen.
+const Q = [
+ ['You have an idea nobody around you has heard of. What do you do first?',[
+  ['Sketch out how it would make money.','model'],['Ask 5 possible customers whether they would pay for it.','market'],['Share it with someone who could build it with me.','team'],['Find a mentor or expert who knows the field.','resources'],['Keep it to myself until I\'m more sure it\'s any good.','hold']]],
+ ['A possible sponsor or investor asks, “What could go wrong?” You answer briefly, then…',[
+  ['Show how the business grows and protects its profits.','model'],['Talk about customer demand and growth.','market'],['Show why your team can handle it.','team'],['Point to the sponsors, referral partners and allies already behind us.','resources'],['Focus on reassuring them about every risk.','hold']]],
+ ['Someone on your team does a task differently than you would. You…',[
+  ['Look for what their approach can teach you.','secret'],['Judge the result, not the method.','model'],['Let them own it, and coach if needed.','team'],['Give them better tools to do it their way.','resources'],['Quietly redo it myself so it\'s done right.','hold']]],
+ ['A big client asks for a discount. You…',[
+  ['Explain what makes your work different and worth it.','secret'],['Offer a smaller package instead of a lower price.','model'],['Talk it over with your team or an advisor first.','team'],['Ask for something in return, like a longer contract or an introduction.','resources'],['Agree to the lower price and work harder to earn their trust.','hold']]],
+ ['You need more resources to grow. How much do you ask for?',[
+  ['Enough to prove the big idea fully.','secret'],['Enough to reach customers at scale.','market'],['Enough to hire the people we need.','team'],['The full amount the opportunity deserves, not the minimum.','resources'],['The smallest amount I think they\'ll say yes to.','hold']]],
+ ['Your product is 80% ready. You…',[
+  ['Launch a simple version and charge for it.','model'],['Show it to customers now and improve as you go.','market'],['Let the team decide what is ready enough.','team'],['Launch with a partner to share the risk.','resources'],['Keep working on it until it feels perfect.','hold']]],
+ ['To grow your network, your best next move is to…',[
+  ['Seek out people who think differently from me.','secret'],['Join a group of founders who share numbers and lessons.','model'],['Go where my customers are.','market'],['Build a circle of female founders who lift each other up.','team'],['Wait until I feel I have more to offer.','hold']]],
+ ['You are invited to speak about your business on a big stage. You…',[
+  ['Share the bold idea behind it.','secret'],['Use it to win new customers.','market'],['Bring a team member up with you.','team'],['Use it to meet sponsors, referral partners and strategic allies.','resources'],['Politely decline. I don\'t feel ready to be in the spotlight.','hold']]],
+ ['In a negotiation, you show your value by pointing to…',[
+  ['My original ideas and judgment.','secret'],['The results and revenue I create.','model'],['My customer relationships.','market'],['The network and resources I bring.','resources'],['I find it hard to talk about my own value.','hold']]],
+ ['What would make you feel ready to start?',[
+  ['Being clear about the problem I am here to solve.','secret'],['A simple plan that shows how it pays.','model'],['A first customer saying yes.','market'],['Enough money, time and support lined up.','resources'],['When I feel completely prepared, which hasn\'t happened yet.','hold']]],
+ ['You must decide without all the facts. You rely on…',[
+  ['My instinct, which has been right before.','secret'],['The best numbers I can get quickly.','model'],['What customers are telling me.','market'],['The people I trust most.','team'],['Wait and keep gathering information until I feel certain.','hold']]],
+ ['Someone more experienced doubts your idea. You…',[
+  ['Listen, then hold on to the insight they can’t see yet.','secret'],['Show them how the business would actually work.','model'],['Invite them to help make it better.','team'],['Ask who else you should talk to about it.','resources'],['Assume they\'re probably right and put it on hold.','hold']]],
+ ['Your ideal team culture is…',[
+  ['Curious and willing to try new things.','secret'],['Organized, efficient and clear about goals.','model'],['Close to customers and quick to act.','market'],['Supportive, honest and loyal.','team'],['I\'m not sure yet. I mostly work on my own.','hold']]],
+ ['A launch doesn’t go as planned. You tell yourself…',[
+  ['“Now I know something new.”','secret'],['“Fix the plan, not blame myself.”','model'],['“Customers will tell me what to change.”','market'],['“I know who to call.”','resources'],['“Maybe I\'m not cut out for this.”','hold']]],
+ ['Your business brings in its first real money. You…',[
+  ['Reinvest in what makes it special.','secret'],['Spend it on reaching more customers.','market'],['Make my first hire or bring in help.','team'],['Use the results to win over sponsors and strategic allies.','resources'],['Keep it in the business and pay myself later, if at all.','hold']]],
+ ['You are stretched thin. What do you hand off first?',[
+  ['Tasks a simple system could handle.','model'],['Admin, so I have more time with customers.','market'],['A whole area, to someone I trust to own it.','team'],['Work a specialist or a tool could do better.','resources'],['Nothing. It\'s faster and safer to do it all myself.','hold']]],
+ ['When you picture your venture 5 years from now, you see…',[
+  ['Something new that changed how people think.','secret'],['A business that grows profitably and lasts.','model'],['Customers who love it and tell their friends.','market'],['A team I am proud to lead.','team'],['Honestly, I\'m not sure I can picture it that big.','hold']]],
+ ['An opportunity comes up that you only partly qualify for. You…',[
+  ['Go for it, since my perspective is what’s missing.','secret'],['Break it down and learn the parts I lack.','model'],['Say yes and bring in people who fill the gaps.','team'],['Say yes and find a mentor to guide me.','resources'],['Pass on it until I\'m fully qualified.','hold']]],
+ ['Someone in the room underestimates you. You…',[
+  ['Let your ideas speak for themselves.','secret'],['Bring the facts and the results.','model'],['Lean on allies who can vouch for you.','team'],['Find a sponsor who can open the next door.','resources'],['Stay quiet and try to prove myself later.','hold']]],
+ ['When is the right time to make your first hire?',[
+  ['When I meet someone who shares the vision.','secret'],['When customers want more than I can deliver.','market'],['Sooner than feels comfortable.','team'],['As soon as I can line up the resources for it.','resources'],['Later, once I\'m sure I can\'t manage it alone.','hold']]],
+ ['A voice in your head asks, “Who am I to do this?” What quiets it best?',[
+  ['Remembering what I see that others don’t.','secret'],['Hearing a customer say it solved their problem.','market'],['Talking with people who believe in me.','team'],['Learning that others started with less and made it.','resources'],['Not much. I keep wondering if I\'m really qualified.','hold']]],
+ ['You are setting your price. What guides you most?',[
+  ['My costs, plus a healthy profit.','model'],['What customers will gladly pay.','market'],['What lets me pay my team fairly.','team'],['What lets the business fund its own growth.','resources'],['Price low so no one thinks I\'m charging too much.','hold']]],
+ ['Asking for help feels easiest when…',[
+  ['It helps me sharpen the idea.','secret'],['It is a clear, specific request.','model'],['It helps me serve customers better.','market'],['I can offer something in return.','resources'],['Almost never. I don\'t like to be a burden.','hold']]],
+ ['You need more time for the business, and life is full. You…',[
+  ['Focus only on what matters most to the vision.','secret'],['Build systems and routines that save hours.','model'],['Focus on the customers who bring the most value.','market'],['Pay for help, like childcare, tools or an assistant.','resources'],['Cut back on sleep and try to do it all.','hold']]],
+ ['When you have good news about your business, you…',[
+  ['Explain the insight that made it possible.','secret'],['Share the numbers proudly.','model'],['Post it where customers will see it.','market'],['Celebrate and credit the team.','team'],['Keep it quiet. I don\'t want to seem like I\'m bragging.','hold']]]
+];
+const HOLD = {
+  secret:   {name:'Second-guessing your own insight',
+    text:'Many founders, and female founders especially, wait for outside permission before trusting what they see. Imposter feelings are common among high achievers. They are a feeling, not proof that you don’t belong.',
+    move:'Say your idea out loud to 3 people this week, without apologizing for it or softening it.'},
+  model:    {name:'Pricing low and paying yourself last',
+    text:'Female founders often undercharge and take less pay to keep the business going. Paying yourself little can hide whether the business truly works.',
+    move:'Put your own salary into the plan as a real cost, and raise one price.'},
+  market:   {name:'Waiting until it’s perfect',
+    text:'High standards are a strength. But holding back a launch, or playing down your wins, keeps customers from finding you.',
+    move:'Show an unfinished version to 5 customers, and share one win in public this month.'},
+  team:     {name:'Doing it all yourself',
+    text:'Many founders hire late and carry every task themselves. It feels safer, but it limits growth and wears you down.',
+    move:'List what only you can do. Hand off one other task this month, and let it be done differently.'},
+  resources:{name:'Asking for less than you need',
+    text:'Female founders often ask for less, and they tend to have fewer connections to investors and other backers. That is partly the system, not a lack of ability.',
+    move:'Ask for everything your plan needs, and ask 1 contact to introduce you to a sponsor, referral partner or strategic ally.'}
+};
+const N = Q.length, LET = 'ABCDE', KEY = '5l_women_founders_v2';
+// Questions are in a mixed order. WAS gives each one's place (from 0) in the first version, so finished results saved then still open.
+const WAS = [0, 20, 12, 7, 21, 15, 24, 16, 8, 3, 9, 2, 14, 18, 6, 10, 4, 17, 22, 11, 1, 5, 13, 23, 19];
+const app = document.getElementById('app');
+const MAX = 2; // answers allowed per question
+let picks = [], i = 0, sel = []; // picks: one list of 1 or 2 answers per question
+
+function svg(k,label){return '<svg class="art" viewBox="0 0 780 300" role="img" '+(label?'aria-label="'+label+'"':'aria-hidden="true"')+'>'+(ART[k]||ART.sunrise)+'</svg>';}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify({picks,i}));}catch(e){}}
+function loadState(){try{let s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!s){const v=JSON.parse(localStorage.getItem('5l_women_founders_v1')||'null');if(v&&Array.isArray(v.picks)&&v.picks.length===N)s={picks:WAS.map(k=>v.picks[k]),i:N};}
+  if(s&&Array.isArray(s.picks)){s.picks=s.picks.map(p=>Array.isArray(p)?p:[p]);return s;}}catch(e){}return null;}
+function clearState(){try{localStorage.removeItem(KEY);localStorage.removeItem('5l_women_founders_v1');}catch(e){}}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600);}
+function top(){window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});}
+
+function start(){
+  const s = loadState(), resume = s && s.picks.length>0 && s.picks.length<N, done = s && s.picks.length===N;
+  app.innerHTML = svg('sunrise','A bright sun over a desk with coffee, the start of the quiz') +
+   '<div class="body start"><p class="q" style="margin-bottom:8px">25 questions · about 9 minutes</p>'+
+   '<p style="margin:0 0 20px;color:var(--slate)"><b>Answer as the founder of your own business.</b> Each question has 5 answers. Choose 1 or 2 that are closest to what you would really do, not what you think you should do. There are no right or wrong answers, and an honest answer gives you the most useful profile.</p>'+
+   (resume?'<button class="btn navy" id="go">Continue from question '+(s.picks.length+1)+'</button> <p style="margin:12px 0 0"><button class="link" id="restart">Start over</button></p>'
+    : done?'<button class="btn navy" id="see">See my profile</button> <p style="margin:12px 0 0"><button class="link" id="restart">Take the quiz again</button></p>'
+    :'<button class="btn navy" id="go">Start the quiz</button>')+
+   '<p class="fine">Your answers stay in this browser. This profile is for your own reflection and development. It describes the choices you made here and common tendencies many founders share. It doesn’t measure your venture or predict success.</p></div>';
+  const go=document.getElementById('go'), rs=document.getElementById('restart'), see=document.getElementById('see');
+  if(go) go.onclick=()=>{ if(resume){picks=s.picks.slice();i=picks.length;} else {picks=[];i=0;} ask(); };
+  if(rs) rs.onclick=()=>{ clearState(); picks=[]; i=0; ask(); };
+  if(see) see.onclick=()=>{ picks=s.picks.slice(); result(); };
+}
+
+function ask(){
+  const q = Q[i], opts = shuffle(q[1]);
+  sel = (picks[i]||[]).slice();
+  let h = svg(ARTS[(i*3)%ARTS.length]) +
+   '<div class="body"><div class="top"><div class="meter" aria-hidden="true"><i style="width:'+(i/N*100).toFixed(1)+'%"></i></div><span class="progress">Question '+(i+1)+' of '+N+'</span></div>'+
+   '<h2 class="q">'+q[0]+'</h2><p class="hint" id="hint" aria-live="polite"></p><div class="opts">';
+  opts.forEach((o,k)=>{h+='<button class="opt" aria-pressed="false" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
+  h += '</div><div class="nav2">'+(i>0?'<button class="link" id="back">← Previous question</button>':'<span></span>')+'<button class="btn navy" id="next">'+(i<N-1?'Next question':'See my profile')+'</button></div><p class="fine" style="margin:10px 0 0">Your progress is saved as you go.</p></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b));
+  document.getElementById('next').onclick=next;
+  paint();
+  const bk=document.getElementById('back'); if(bk) bk.onclick=()=>{ i--; ask(); };
+  top();
+}
+function choose(b){
+  const l = b.dataset.l;
+  if(sel.includes(l)) sel = sel.filter(x=>x!==l);
+  else if(sel.length<MAX) sel.push(l);
+  paint();
+}
+function paint(){
+  const full = sel.length>=MAX;
+  app.querySelectorAll('.opt').forEach(x=>{
+    const on = sel.includes(x.dataset.l);
+    x.classList.toggle('picked',on); x.setAttribute('aria-pressed',on);
+    x.classList.toggle('off',full&&!on); x.setAttribute('aria-disabled',full&&!on);
+  });
+  document.getElementById('hint').textContent = full ? '2 chosen. To switch, tap one of them to clear it.' : sel.length ? '1 chosen. Add a second if it fits, or go on.' : 'Choose 1 or 2 answers.';
+  document.getElementById('next').disabled = !sel.length;
+}
+function next(){
+  if(!sel.length) return;
+  picks[i] = sel.slice(); i++; saveState();
+  if(i<N) ask(); else result();
+}
+
+function level(n){ return n>=8?'s':n>=4?'m':'l'; }
+function result(){
+  const c = {}; ORDER.forEach(k=>c[k]=0); picks.flat().forEach(p=>{ if(c[p]!==undefined) c[p]++; });
+  // c counts the questions where she chose each Light. The cut-offs below were set for 1 answer per question,
+  // so scale by how many answers she gave: choosing 2 each time doesn’t make every Light look stronger.
+  const all = picks.flat().length || 1, sc = n => n*N/all;
+  const total = ORDER.reduce((t,k)=>t+c[k],0) || 1;
+  if(!ORDER.some(k=>c[k])){
+    app.innerHTML = svg('sunrise') + '<div class="body result"><p class="kicker" style="margin:0">Your 5Lights founder profile</p><h2>You’re holding back for now</h2>'+
+      '<p class="tag">You chose the cautious answer every time, so we can’t yet see which of the 5Lights you lead with.</p>'+
+      '<p>That caution is very common among founders. The doubt is a feeling, not a fact about your ability.</p>'+
+      '<div class="box2"><p style="margin:0"><b>Try this:</b> take the quiz again. Where the cautious answer still fits, keep it and add a second one: what you would do on a braver day. Your profile will show the strengths that are already there.</p></div>'+
+      '<div class="actions"><button class="btn navy" id="again">Take the quiz again</button></div></div>';
+    document.getElementById('again').onclick=()=>{ clearState(); picks=[]; i=0; ask(); };
+    top(); return;
+  }
+  // ties: the Light chosen more often in later questions ranks higher
+  const late = k => picks.slice(10).flat().filter(p=>p===k).length;
+  const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a] || late(b)-late(a));
+  const lead = ranked[0], second = ranked[1], dev = ranked.slice(-2).reverse(), L = LIGHTS[lead], L2 = LIGHTS[second];
+  const spread = sc(c[lead]-c[ranked[4]]);
+  let shape;
+  if(sc(c[lead])>=11 && sc(c[lead]-c[second])>1) shape = '<b>A focused profile.</b> '+L.name+' stands well above your other Lights. That depth is a real asset; the people around you will matter most where you are lightest.';
+  else if(spread<=4) shape = '<b>A balanced profile.</b> Your Lights are close together. You can work across the venture and connect people with different strengths; be deliberate about where you lead.';
+  else if(sc(c[lead]-c[second])<=1) shape = '<b>A dual-lead profile.</b> '+L.name+' and '+L2.name+' are nearly equal. You draw on both, which is an unusual and useful combination.';
+  else shape = '<b>A clear lead with support.</b> You lead with '+L.name+', backed by '+L2.name+'. Together they are your natural edge.';
+
+  let h = '<svg class="art" viewBox="0 0 780 220" role="img" aria-label="The 5 Lights, with '+L.name+' shining brightest"><rect width="780" height="220" fill="#153D35"/>' +
+     ORDER.map((k,n)=>{const x=110+n*140, r=c[k]/total, big=k===lead; return '<circle cx="'+x+'" cy="100" r="'+(30+r*110).toFixed(0)+'" fill="#F6E3A8" opacity="'+(big?.22:.08)+'"/><circle cx="'+x+'" cy="100" r="'+(10+r*45).toFixed(0)+'" fill="'+(big?'#FFF3CF':'#C3CEC6')+'"/><text x="'+x+'" y="'+(big?178:170)+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="'+(big?20:16)+'" fill="'+(big?'#F6E3A8':'#E4E9E2')+'">'+LIGHTS[k].name+'</text>';}).join('') + '</svg>';
+
+  h += '<div class="body result"><p class="kicker" style="margin:0">Your 5Lights founder profile · you lead with '+L.name+'</p><h2>'+L.who+' <span style="color:var(--bronze);font-size:.6em">with '+L2.name+' as your second Light</span></h2><p class="tag">'+L.tag+'</p>';
+  h += '<div class="bars">'+ranked.map(k=>'<div class="bar'+(k===lead?' lead':dev.includes(k)?' low':'')+'"><span>'+LIGHTS[k].name+'</span><div class="track"><div class="fill" data-w="'+(c[k]/N*100)+'"></div></div><small>'+c[k]+' of '+N+'</small></div>').join('')+'</div><p class="fine" style="margin:4px 0 0">Each number is how many of the 25 questions you chose that Light in. You could choose 2 per question, so they can add up to more than 25.</p>';
+  h += '<p class="shape">'+shape+'</p>';
+
+  h += '<h3>Your natural strengths</h3><div class="cols">'+
+    [lead,second].map(k=>'<div class="box2"><h4>'+LIGHTS[k].name+' · '+LIGHTS[k].who+'</h4><ul>'+LIGHTS[k].strengths.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>').join('')+'</div>';
+  h += '<p style="margin:14px 0 0"><b>Watch out for:</b> '+L.blind+'</p>';
+
+  const hc = picks.flat().filter(p=>p==='hold').length, hs = sc(hc);
+  const hl = hs>=8?['Often holds back','You chose the cautious answer often. That is very common, and it is also your biggest opportunity: the doubt is a feeling, not a fact about your ability.']
+           : hs>=3?['Sometimes holds back','In some moments you choose the cautious path. Notice where it happens, because those are the places a small, bold step will pay off most.']
+           : ['Rarely holds back','You usually choose to act rather than wait. Keep backing yourself, and keep bringing others along.'];
+  h += '<h3>Your hesitation check</h3><div class="box2"><h4>'+hl[0]+' <span class="lvl'+(hs>=8?'':' s')+'">'+hc+' of '+N+' cautious answers</span></h4><p style="margin:0">'+hl[1]+'</p></div>';
+  h += '<h3>Hold-backs to watch, and your bold moves</h3><p style="margin:0 0 12px">These are your 2 lightest Lights. Each one comes with a pattern many female founders recognize, and one bold move to try.</p><div class="cols">'+
+    dev.map(k=>'<div class="box2"><h4>'+LIGHTS[k].name+' <span class="lvl">'+c[k]+' of '+N+'</span></h4><p><b>Common hold-back: '+HOLD[k].name+'.</b> '+HOLD[k].text+'</p><p><b>Bold move:</b> '+HOLD[k].move+'</p><p style="margin:0"><b>Next step:</b> '+LIGHTS[k].grow+'</p></div>').join('')+'</div>';
+  h += '<h3>Barriers that are not about you</h3><p style="margin:0 0 12px">Some obstacles come from the system, not from you. This isn’t part of your score; it’s context to help you plan.</p><ul class="tend">'+
+    '<li><b>The resource gap.</b> Companies with only female founders receive less than 2% of US venture capital. A slow raise often reflects the system, not your worth, and investors are only one source of support.</li>'+
+    '<li><b>Different questions.</b> Research from Columbia Business School found investors tend to ask female founders about risks and male founders about growth. When asked what could go wrong, answer briefly, then turn to the upside.</li>'+
+    '<li><b>Fewer connections to backers.</b> Female founders are less likely to know investors personally. Build connections on purpose: sponsors who speak up for you, referral partners who send you business and strategic allies who help you grow.</li>'+
+    '<li><b>More on your plate.</b> Many female founders still carry more of the caregiving at home. Plan for help early instead of trying to do it all.</li></ul>';
+
+  h += '<h3>Complementary cofounders and team members</h3><p style="margin:0 0 12px">Every venture needs all 5 Lights. Look for people who lead where you are lightest.</p><div class="cols">'+
+    dev.map(k=>'<div class="box2"><h4>'+LIGHTS[k].who+' <span class="lvl s">leads with '+LIGHTS[k].name+'</span></h4><p style="margin:0">A partner who '+MORE[k].partner+'</p></div>').join('')+'</div>';
+  h += '<p style="margin:12px 0 0">You, in turn, bring '+MORE[lead].focus+' to a founder who leads with '+LIGHTS[dev[0]].name+' or '+LIGHTS[dev[1]].name+'.</p>';
+
+  h += '<h3>Your entrepreneurial tendencies</h3><ul class="tend">'+ranked.map(k=>{const v=level(sc(c[k])); return '<li><b>'+LIGHTS[k].name+'</b> <span class="lvl'+(v==='s'?' s':'')+'">'+(v==='s'?'Strong':v==='m'?'Moderate':'Emerging')+'</span><br>'+(v==='s'?MORE[k].high:v==='m'?MORE[k].mid:MORE[k].low)+'</li>';}).join('')+'</ul>';
+
+  h += '<div class="box2" style="margin-top:26px"><p style="margin:0"><b>Try this:</b> '+L.tip+'</p></div>';
+  h += '<div class="actions"><button class="btn navy" id="cp">Copy my profile</button><button class="btn ghost" id="again">Retake the quiz</button></div>';
+  h += '<p class="fine">This profile describes the choices you made in this quiz and common tendencies many founders share, not rules about any one founder. It is for your own reflection and development, not an assessment of your venture. It is designed to grow into coaching, networking and VentureScan from 5Lights Ventures.</p></div>';
+  app.innerHTML = h;
+  setTimeout(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),80);
+  document.getElementById('again').onclick=()=>{ clearState(); picks=[]; i=0; ask(); };
+  document.getElementById('cp').onclick=()=>{
+    const t = 'My 5Lights female founder profile\n'+'I lead with '+L.name+' ('+L.who+'), with '+L2.name+' as my second Light.\n\n'+
+      ranked.map(k=>LIGHTS[k].name+': '+c[k]+' of '+N).join('\n')+
+      '\n\nStrengths: '+L.strengths.concat(L2.strengths).join('; ')+
+      '\nHesitation check: '+hl[0]+' ('+hc+' of '+N+' cautious answers)'+
+      '\nAreas to develop: '+dev.map(k=>LIGHTS[k].name).join(' and ')+
+      '\nHold-backs to watch: '+dev.map(k=>HOLD[k].name).join(' and ')+
+      '\nBold moves: '+dev.map(k=>HOLD[k].move).join(' ')+
+      '\nComplementary cofounders: '+dev.map(k=>LIGHTS[k].who+' ('+LIGHTS[k].name+')').join(' and ')+'\n';
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('Your profile is copied. Paste it anywhere.'),()=>toast('Copy didn’t work in this browser.'));
+    else toast('Copy didn’t work in this browser.');
+  };
+  top();
+}
+
+start();
+// Tap a Light in the intro to see what it means (wording from the 5Lights framework)
+{
+const LD = {"secret": ["The Secret", "The important problem, the insight others missed and the advantage your solution creates.", "What do you see that others do not?"], "model": ["The Model", "The way your venture creates and delivers value, earns revenue and grows on a sustainable economic foundation.", "How will the venture work economically?"], "market": ["The Market", "The customers you serve, how you reach them, the timing of your opportunity and the way you win their business.", "Who needs your solution, and how will you reach them?"], "team": ["The Team", "The right people, leadership, structure and culture to translate the opportunity into consistent execution.", "Who can help turn the vision into reality?"], "resources": ["The Resources", "The technology, facilities, relationships, expertise and capital needed to put the venture into motion.", "What capabilities will make execution possible?"]};
+const box = document.getElementById('ltbox'); let open = null;
+document.querySelectorAll('.lt').forEach(b=>b.onclick=()=>{
+  const k = b.dataset.k;
+  document.querySelectorAll('.lt').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open===k){ box.hidden = true; open = null; return; }
+  const d = LD[k]; open = k; b.setAttribute('aria-expanded','true');
+  box.innerHTML = '<h3>'+d[0]+'</h3><p>'+d[1]+'</p><p class="lq">'+d[2]+'</p>'; box.hidden = false;
+});
+}
+
+}
+</script>
+</body>
+</html>
