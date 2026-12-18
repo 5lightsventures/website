@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="25 questions that show which of the 5 Lights you lead with, your strengths, your areas to develop and the cofounders who would complete your team.">
 <meta name="twitter:image" content="https://5lightsventures.com/og-founder-profile.png">
 <!-- /5L meta -->
-<meta name="claude:search" content="The 5Lights Founder Profile Quiz: 25 multiple-choice questions in 5 parts of 5, each answer tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end the founder gets a personal profile with a chart of their Lights, natural strengths, areas to develop and the kinds of cofounders who would complement them. Navy and gold quiz cards with illustrations.">
+<meta name="claude:search" content="The 5Lights Founder Profile Quiz: 25 multiple-choice questions, each answer tied to one of the 5 Lights (Secret, Model, Market, Team, Resources). At the end the founder gets a personal profile with a chart of their Lights, natural strengths, areas to develop and the kinds of cofounders who would complement them. Navy and gold quiz cards with illustrations.">
 <meta name="description" content="25 questions that build your personal 5Lights founder profile: your natural strengths, areas to develop and the cofounders who would complement you.">
 <style>
 :root{color-scheme:light;--navy:#153D35;--ink:#1C2B27;--gold:#E7CB8C;--glow:#F6E3A8;--bronze:#7E6230;--sand:#F6F2E6;--mist:#E4E9E2;--slate:#55665F;--line:#E6DCC4}
@@ -293,14 +293,18 @@ const Q = [
  ['Which sentence describes your best work?',[
   ['I find the question worth answering.','secret'],['I design the system that answers it.','model'],['I bring the answer to the people who need it.','market'],['I bring together the people who make it happen.','team'],['I secure what it takes to get it done.','resources']]]
 ];
-const N = Q.length, PER = 5, LET = 'ABCDE', KEY = '5l_aptitude_v2';
+const N = Q.length, PER = 5, LET = 'ABCDE', KEY = '5l_aptitude_v3', OLDKEY = '5l_aptitude_v2';
+const ORD = Array.from({length:25},(_,j)=>(j*7)%25); // fixed mixed order; ORD[j] = original question shown at step j
 const app = document.getElementById('app');
 let picks = [], i = 0, order = [];
 
 function svg(k,label){return '<svg class="art" viewBox="0 0 780 300" role="img" '+(label?'aria-label="'+label+'"':'aria-hidden="true"')+'>'+(ART[k]||ART.sunrise)+'</svg>';}
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 function saveState(){try{localStorage.setItem(KEY,JSON.stringify({picks,i}));}catch(e){}}
-function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks))return s;}catch(e){}return null;}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks))return s;
+  const o=JSON.parse(localStorage.getItem(OLDKEY)||'null');
+  if(o&&Array.isArray(o.picks)&&o.picks.length===N){const p=ORD.map(k=>o.picks[k]);try{localStorage.setItem(KEY,JSON.stringify({picks:p,i:N}));}catch(e){}return {picks:p,i:N};}
+ }catch(e){}return null;}
 function clearState(){try{localStorage.removeItem(KEY);}catch(e){}}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600);}
 function top(){window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});}
@@ -308,8 +312,7 @@ function top(){window.scrollTo({top:app.offsetTop-20,behavior:'smooth'});}
 function start(){
   const s = loadState(), resume = s && s.picks.length>0 && s.picks.length<N, done = s && s.picks.length===N;
   app.innerHTML = svg('sunrise','A sunrise over a desk, the start of the quiz') +
-   '<div class="body start"><p class="q" style="margin-bottom:8px">25 questions in 5 parts, 5 in each · about 9 minutes</p>'+
-   '<ul class="parts">'+PARTS.map((p,k)=>'<li><b>Part '+(k+1)+'</b> · '+p.name+'</li>').join('')+'</ul>'+
+   '<div class="body start"><p class="q" style="margin-bottom:8px">25 questions · about 9 minutes</p>'+
    '<p style="margin:0 0 20px;color:var(--slate)">Each question has 5 answers, one for each of the 5 Lights. Choose the answer that sounds most like you, even when several fit. There are no right or wrong answers.</p>'+
    (resume?'<button class="btn navy" id="go">Continue from question '+(s.picks.length+1)+'</button> <p style="margin:12px 0 0"><button class="link" id="restart">Start over</button></p>'
     : done?'<button class="btn navy" id="see">See my profile</button> <p style="margin:12px 0 0"><button class="link" id="restart">Take the quiz again</button></p>'
@@ -322,11 +325,11 @@ function start(){
 }
 
 function ask(){
-  const part = Math.floor(i/PER), q = Q[i], opts = shuffle(q[1]);
+  const q = Q[ORD[i]], opts = shuffle(q[1]);
   order = opts;
-  let h = svg(i%PER===0?PARTS[part].art:ARTS[(i*3)%ARTS.length]) +
+  let h = svg(ARTS[(i*3)%ARTS.length]) +
    '<div class="body"><div class="top"><div class="meter" aria-hidden="true"><i style="width:'+(i/N*100).toFixed(1)+'%"></i></div><span class="progress">Question '+(i+1)+' of '+N+'</span></div>'+
-   '<p class="part">Part '+(part+1)+' of 5 · '+PARTS[part].name+'</p><h2 class="q">'+q[0]+'</h2><div class="opts">';
+   '<h2 class="q">'+q[0]+'</h2><div class="opts">';
   opts.forEach((o,k)=>{h+='<button class="opt'+(picks[i]===o[1]?' picked':'')+'" data-l="'+o[1]+'"><span class="let">'+LET[k]+'</span><span>'+o[0]+'</span></button>';});
   h += '</div><div class="nav2">'+(i>0?'<button class="link" id="back">← Previous question</button>':'<span></span>')+'<span class="fine" style="margin:0">Your progress is saved as you go.</span></div></div>';
   app.innerHTML = h;
@@ -346,8 +349,8 @@ function level(n){ return n>=8?'s':n>=4?'m':'l'; }
 function result(){
   const c = {}; ORDER.forEach(k=>c[k]=0); picks.forEach(p=>{ if(c[p]!==undefined) c[p]++; });
   const total = ORDER.reduce((t,k)=>t+c[k],0) || 1;
-  // ties: the Light chosen more often in the later parts ranks higher
-  const late = k => picks.slice(10).filter(p=>p===k).length;
+  // ties: the Light chosen more often in the later questions (original 11-25) ranks higher
+  const late = k => picks.filter((p,j)=>ORD[j]>=10&&p===k).length;
   const ranked = ORDER.slice().sort((a,b)=> c[b]-c[a] || late(b)-late(a));
   const lead = ranked[0], second = ranked[1], dev = ranked.slice(-2).reverse(), L = LIGHTS[lead], L2 = LIGHTS[second];
   const spread = c[lead]-c[ranked[4]];
