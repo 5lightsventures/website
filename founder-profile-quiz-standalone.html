@@ -114,6 +114,8 @@ footer div{max-width:1200px;margin:0 auto;padding:28px 32px}
 .links a.cta{background:var(--gold);color:var(--ink);padding:11px 20px;border-radius:8px}
 .links a.box{color:#fff;border:2px solid var(--gold);padding:9px 18px;border-radius:8px}
 .save{margin-top:22px;padding:18px 20px;border:2px dashed #B38B49;border-radius:12px;background:#fff}.save h3{margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:23px;color:var(--navy)}.save form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.save input{flex:1 1 220px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:8px}.save .ok{color:#2E6B3A;font-weight:700}
+.sb{max-width:860px;margin:0 auto;padding:18px 20px 0}.sb a{display:inline-flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:24px;line-height:1;color:#153D35;text-decoration:none}.sb small{display:block;margin-top:5px;font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A6A33}
+.sf{max-width:860px;margin:30px auto 40px;padding:0 20px;text-align:center;font-size:15px;color:#5A6B63}.sf a{color:#153D35;font-weight:700}
 </style>
 <style>
 .sh,.sh *,.sh-foot,.sh-foot *{box-sizing:border-box}
@@ -152,6 +154,7 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
 </style>
 </head>
 <body>
+<div class="sb"><a href="https://5lightsventures.com/" class="sbl"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><g fill="#ac8849"><circle cx="24" cy="24" r="23" opacity=".22"/><circle cx="24" cy="24" r="19" opacity=".34"/><circle cx="24" cy="24" r="15" opacity=".52"/><circle cx="24" cy="24" r="11" opacity=".80"/></g><circle cx="24" cy="24" r="7.5" fill="#F2C94C"/></svg><span>5Lights<small>Ventures</small></span></a></div>
 
 
 <main>
@@ -164,6 +167,7 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
   </main>
 
 
+<p class="sf">A free tool from <a href="https://5lightsventures.com/">5Lights Ventures</a> · Illuminating entrepreneurial potential.</p>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -198,7 +202,7 @@ const LIGHTS = {
 
 const ORDER = ['secret','model','market','team','resources'];
 const ART = {
- sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="112" r="104" fill="#FFDD6E" opacity=".16"/><circle cx="600" cy="112" r="82" fill="#FFDD6E" opacity=".28"/><circle cx="600" cy="112" r="60" fill="#FFDD6E"/><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ sunrise:'<rect width="780" height="300" fill="#153D35"/><circle cx="600" cy="112" r="104" fill="#FFDD6E" opacity="0.09"/><circle cx="600" cy="112" r="90" fill="#FFDD6E" opacity="0.15"/><circle cx="600" cy="112" r="76" fill="#FFDD6E" opacity="0.24"/><circle cx="600" cy="112" r="62" fill="#FFDD6E" opacity="0.4"/><circle cx="600" cy="112" r="48" fill="#FFDD6E" opacity="1"/><text x="600" y="120" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#153D35">5Lights</text><rect y="220" width="780" height="80" fill="#1A4A40"/><rect x="140" y="170" width="300" height="14" rx="4" fill="#E7CB8C"/><rect x="160" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="410" y="184" width="10" height="70" fill="#E7CB8C"/><rect x="190" y="118" width="110" height="52" rx="6" fill="#E4E9E2"/><rect x="300" y="160" width="40" height="10" fill="#E4E9E2"/><path d="M360 150 h40 v20 h-40z" fill="#F6F2E6"/><path d="M400 154 q14 6 0 12" stroke="#F6F2E6" stroke-width="4" fill="none"/><path d="M372 140 q6-10 0-18 M386 140 q6-10 0-18" stroke="#E4E9E2" stroke-width="3" fill="none" stroke-linecap="round"/>',
  chess:'<rect width="780" height="300" fill="#153D35"/><g opacity=".25" fill="#E4E9E2"><rect x="190" y="230" width="400" height="20"/></g><path d="M300 230 h80 l-8-30 h-64z M318 200 q-10-60 30-90 q30 10 22 40 l-20 10 q30 10 22 40z" fill="#F6E3A8"/><g fill="#C3CEC6"><path d="M440 230 h70 l-6-24 h-58z"/><rect x="458" y="150" width="34" height="56" rx="6"/><circle cx="475" cy="138" r="18"/></g><g fill="#C3CEC6" opacity=".6"><path d="M540 230 h50 l-5-18 h-40z"/><rect x="553" y="175" width="24" height="37" rx="5"/><circle cx="565" cy="166" r="12"/></g>',
  fork:'<rect width="780" height="300" fill="#153D35"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#E7CB8C" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 300 L390 190 L250 70 M390 190 L530 70" stroke="#153D35" stroke-width="3" stroke-dasharray="12 14" fill="none"/><rect x="384" y="110" width="12" height="80" fill="#E4E9E2"/><path d="M396 118 h70 l14 12 l-14 12 h-70z" fill="#F6E3A8"/><path d="M384 150 h-70 l-14 12 l14 12 h70z" fill="#E4E9E2"/><text x="610" y="90" font-family="Georgia,serif" font-size="70" fill="#F6E3A8" opacity=".85">?</text>',
  pitch:'<rect width="780" height="300" fill="#153D35"/><rect x="200" y="40" width="380" height="200" rx="8" fill="#F6F2E6"/><rect x="230" y="190" width="40" height="30" fill="#C3CEC6"/><rect x="290" y="160" width="40" height="60" fill="#C3CEC6"/><rect x="350" y="120" width="40" height="100" fill="#B38B49"/><rect x="410" y="80" width="40" height="140" fill="#E7CB8C"/><path d="M240 170 L310 140 L370 100 L470 60" stroke="#153D35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="60" r="8" fill="#153D35"/><rect x="380" y="240" width="20" height="40" fill="#E4E9E2"/><circle cx="640" cy="140" r="18" fill="#E4E9E2"/><path d="M640 160 v60 M620 190 l-20-40" stroke="#E4E9E2" stroke-width="10" stroke-linecap="round"/>',
