@@ -47,7 +47,6 @@ h1{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:400;f
 .lthint{margin:-6px 0 12px;font-size:15px;color:var(--slate)}
 .ltbox{margin:0 0 22px;padding:16px 18px;border-left:5px solid #B38B49;background:var(--sand);border-radius:0 10px 10px 0}
 .ltbox h3{margin:0 0 6px;font-size:22px;color:var(--navy)}.ltbox p{margin:0 0 8px}.ltbox .lq{font-weight:700;color:var(--navy);margin:0}
-.sharebox{margin:26px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.sharebox p{margin:0 0 8px}.sharebox p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sharebox a{word-break:break-all;color:var(--navy);font-weight:700}.sharebox .btn{padding:9px 18px;min-height:40px}
 .hint{margin:-8px 0 14px;font-size:16px;font-weight:600;color:var(--slate)}
 .btn:disabled{opacity:.4;cursor:default}
 .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
@@ -132,7 +131,6 @@ footer.sh-foot{background:#EEEFE7;color:#153D35;padding:35px 0 21px;border:0;fon
   <h1>Discover your entrepreneurial profile</h1>
   <p class="lede">Your answers to these 25 questions build a personal founder profile of your strengths and tendencies. Because it’s important to optimize each of the 5Lights, you will see how those resonate with you. <a href="index.html#framework">Learn about the 5 Lights</a>.</p>
   <div id="app" class="card" aria-live="polite"></div>
-  <div class="sharebox"><p><b>Send this quiz to someone outside the website.</b> This stand-alone link opens the quiz on its own page:</p><p><a href="female-founders-quiz-standalone.html" id="salink">https://5lightsventures.com/female-founders-quiz-standalone.html</a> <button class="btn ghost" id="cpl" type="button">Copy link</button></p></div>
 </main>
 
 <footer class="sh-foot"><div class="sh-in"><div class="sh-fmain"><div><a class="sh-brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#ac8849"><circle cx="24" cy="24" r="23" opacity=".22"/><circle cx="24" cy="24" r="19" opacity=".34"/><circle cx="24" cy="24" r="15" opacity=".52"/><circle cx="24" cy="24" r="11" opacity=".80"/></g><circle cx="24" cy="24" r="7.5" fill="#F2C94C"/></svg><span>5Lights<small>VENTURES</small></span></a><p>Illuminating entrepreneurial potential.</p></div><div class="sh-flinks"><a href="index.html#framework">The 5 Lights</a><a href="index.html#tools">Tools</a><a href="index.html#community">Community</a><a href="index.html#stories">Inspiring Stories</a><a href="articles.html">Articles</a><a href="quiz.html">Founder quiz</a><a href="profile.html">My profile</a><a href="about.html">About us</a><a href="mailto:stories@5lightsventures.com">Contact</a><a href="privacy.html">Privacy and terms</a></div></div><div class="sh-fbot"><p>© 2026 5Lights Ventures</p><p><a href="mailto:stories@5lightsventures.com">stories@5lightsventures.com</a></p></div></div></footer>
@@ -432,12 +430,6 @@ function result(){
 start();
 
 }
-</script>
-<script>
-document.getElementById('cpl').onclick=function(){var b=this,u=document.getElementById('salink').href;
-  function ok(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2200);}
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok,function(){b.textContent='Copy it from the line above';});
-  else b.textContent='Copy it from the line above';};
 </script>
 </body>
 </html>
